@@ -338,7 +338,7 @@
             </h2>
           </div>
           <p class="font-mono text-xs text-slateInk max-w-md leading-relaxed">
-            Selected work across CHMSU-AMS publications, brand logos, identity concepts, and digital &amp; traditional arts. Hover any slot to inspect project notes.
+            Selected works across CHMSU-AMS publications, brand logos, identity concepts, and digital &amp; traditional arts. Hover any slot to inspect project notes.
           </p>
         </div>
 
@@ -469,7 +469,7 @@
               <span class="w-3 h-3 bg-ink inline-block"></span>
               Logos &amp; Identity Concepts
             </h3>
-            <span class="font-mono text-xs text-ink/75">Select marks and identity concepts including the Grade 12 Science High School film production studio logo and AXIOMS team logo.</span>
+            <span class="font-mono text-xs text-ink/75">Selected works and identity concepts including the Grade 12 Science High School film production studio logo and AXIOMS team logo.</span>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
             <!-- Slot 1 -->
@@ -589,7 +589,7 @@
               <span class="w-3 h-3 bg-cobalt inline-block"></span>
               Digital &amp; Traditional Art
             </h3>
-            <span class="font-mono text-xs text-ink/75">Select works spanning digital illustration alongside oil and acrylic pieces.</span>
+            <span class="font-mono text-xs text-ink/75">Selected works spanning digital illustration alongside oil and acrylic pieces.</span>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
             <!-- Slot 1 -->
@@ -1328,13 +1328,15 @@
       return ' '.repeat(left) + s;
     };
 
-    function setScreen(text, placeholder = 'Type your response here...', disabled = false) {
+    function setScreen(text, placeholder = 'Type your response here...', disabled = false, shouldFocus = false) {
       termOutput.textContent = text;
       termOutput.scrollTop = 0;
       termInput.placeholder = placeholder;
       termInput.disabled = disabled;
       termInput.value = '';
-      if (!disabled) termInput.focus();
+      if (!disabled && shouldFocus) {
+        termInput.focus({ preventScroll: true });
+      }
     }
 
     function buildCatalogText() {
@@ -1418,7 +1420,7 @@
       return lines.join('\n');
     }
 
-    function restartTerminal() {
+    function restartTerminal(shouldFocus = false) {
       step = 0;
       cart = {};
       selectionHistory = [];
@@ -1426,7 +1428,9 @@
       cachedTotals = null;
       setScreen(
         'Would you like to shop at H.A.S.E. IT All?\nEnter YES or NO:',
-        'Type YES or NO'
+        'Type YES or NO',
+        false,
+        shouldFocus
       );
     }
 
@@ -1442,18 +1446,21 @@
           setScreen(
             'Visit H.A.S.E. IT All again soon!\n\n(Click Restart to run again.)',
             'Session ended',
-            true
+            true,
+            false
           );
           return;
         }
         if (decision === 'YES') {
           step = 1;
-          setScreen(buildCatalogText(), 'e.g., ARD01');
+          setScreen(buildCatalogText(), 'e.g., ARD01', false, true);
           return;
         }
         setScreen(
           'Please enter YES or NO.\n\nWould you like to shop at H.A.S.E. IT All?\nEnter YES or NO:',
-          'Type YES or NO'
+          'Type YES or NO',
+          false,
+          true
         );
         return;
       }
@@ -1467,13 +1474,17 @@
           step = 2;
           setScreen(
             `Selected: ${code} — ${p.name}\nUnit Price: PHP ${p.price.toFixed(2)}\n\nEnter quantity:`,
-            'Enter a whole number > 0'
+            'Enter a whole number > 0',
+            false,
+            true
           );
           return;
         }
         setScreen(
           `Invalid product code "${raw}". Please try again.\n\n${buildCatalogText()}`,
-          'e.g., ARD01'
+          'e.g., ARD01',
+          false,
+          true
         );
         return;
       }
@@ -1485,7 +1496,9 @@
           const p = CATALOG[selectedCode];
           setScreen(
             `Please enter a whole number greater than 0.\n\nSelected: ${selectedCode} — ${p.name}\nUnit Price: PHP ${p.price.toFixed(2)}\n\nEnter quantity:`,
-            'Enter a whole number > 0'
+            'Enter a whole number > 0',
+            false,
+            true
           );
           return;
         }
@@ -1505,7 +1518,9 @@
         step = 3;
         setScreen(
           `${product.name} x ${qty} added to the cart!\n\n[1] Buy Another Product  [2] Complete Purchase\n\nEnter choice (1 or 2):`,
-          'Enter 1 or 2'
+          'Enter 1 or 2',
+          false,
+          true
         );
         return;
       }
@@ -1514,18 +1529,20 @@
       if (step === 3) {
         if (raw === '1') {
           step = 1;
-          setScreen(buildCatalogText(), 'e.g., BRD01');
+          setScreen(buildCatalogText(), 'e.g., BRD01', false, true);
           return;
         }
         if (raw === '2') {
           cachedTotals = calculateTotals();
           step = 4;
-          setScreen(buildCartText(cachedTotals), `Min PHP ${cachedTotals.grand_total.toFixed(2)}`);
+          setScreen(buildCartText(cachedTotals), `Min PHP ${cachedTotals.grand_total.toFixed(2)}`, false, true);
           return;
         }
         setScreen(
           'Invalid choice. Please enter 1 or 2.\n\n[1] Buy Another Product  [2] Complete Purchase\n\nEnter choice (1 or 2):',
-          'Enter 1 or 2'
+          'Enter 1 or 2',
+          false,
+          true
         );
         return;
       }
@@ -1536,7 +1553,9 @@
         if (!Number.isFinite(payment) || payment <= 0) {
           setScreen(
             `Please enter a valid positive amount.\n\n${buildCartText(cachedTotals)}`,
-            `Min PHP ${cachedTotals.grand_total.toFixed(2)}`
+            `Min PHP ${cachedTotals.grand_total.toFixed(2)}`,
+            false,
+            true
           );
           return;
         }
@@ -1544,7 +1563,9 @@
           const balance = cachedTotals.grand_total - payment;
           setScreen(
             `Insufficient payment. Remaining balance: PHP ${balance.toFixed(2)}.\n\n${buildCartText(cachedTotals)}`,
-            `Min PHP ${cachedTotals.grand_total.toFixed(2)}`
+            `Min PHP ${cachedTotals.grand_total.toFixed(2)}`,
+            false,
+            true
           );
           return;
         }
@@ -1553,15 +1574,24 @@
         setScreen(
           buildReceiptText(cachedTotals, payment, change),
           'Session complete — click Restart',
-          true
+          true,
+          false
         );
       }
     });
 
-    termRestartBtn.addEventListener('click', restartTerminal);
+    termRestartBtn.addEventListener('click', () => restartTerminal(true));
 
-    // Initialize terminal on page load
-    window.addEventListener('load', restartTerminal);
+    // Keep initial load at top unless an explicit hash anchor is present, and avoid auto-focusing the terminal
+    if ('scrollRestoration' in history && !window.location.hash) {
+      history.scrollRestoration = 'manual';
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!window.location.hash) {
+        window.scrollTo(0, 0);
+      }
+      restartTerminal(false);
+    });
   </script>
 </body>
-</html>
+</html></selection-tag>
