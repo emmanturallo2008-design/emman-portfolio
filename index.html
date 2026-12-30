@@ -21,7 +21,7 @@
       theme: {
         extend: {
           colors: {
-            cobalt: '#002BFF',
+            cobalt: '#1D4ED8',
             canvas: '#F1F3F5',
             ink: '#0D0E12',
             slateInk: '#0F172A',
@@ -39,7 +39,7 @@
 
   <style>
     :root {
-      --cobalt: #002BFF;
+      --cobalt: #1D4ED8;
       --ink: #0D0E12;
       --canvas: #F1F3F5;
     }
@@ -123,7 +123,30 @@
       background: #0D0E12;
     }
     .terminal-scroll::-webkit-scrollbar-thumb {
-      background: #002BFF;
+      background: #1D4ED8;
+    }
+
+    /* Graphic design slot: title-only at rest, project details revealed on hover/focus */
+    .work-slot-details {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .group:hover .work-slot-details,
+    .group:focus-within .work-slot-details {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .work-slot-title-bar {
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .group:hover .work-slot-title-bar,
+    .group:focus-within .work-slot-title-bar {
+      opacity: 0;
+      transform: translateY(-4px);
     }
   </style>
 </head>
@@ -314,8 +337,8 @@
               GRAPHIC DESIGNS
             </h2>
           </div>
-          <p class="font-mono text-xs text-slateInk max-w-sm">
-            Replace any blank slot below with your real artwork or publication exports.
+          <p class="font-mono text-xs text-slateInk max-w-md leading-relaxed">
+            Select work across CHMSU-AMS publications, brand logos, identity concepts, and digital &amp; traditional arts. Hover any slot to inspect project notes.
           </p>
         </div>
 
@@ -326,38 +349,115 @@
               <span class="w-3 h-3 bg-cobalt inline-block"></span>
               CHMSU-AMS Publications
             </h3>
-            <span class="font-mono text-xs text-ink/70">Public Information Officer (PIO) work for CHMSU-AMS for A.Y. 2026&ndash;2027.</span>
+            <span class="font-mono text-xs text-ink/75">PIO releases for CHMSU-AMS (A.Y. 2026&ndash;2027): public announcements, achievement features, and member birthday greetings.</span>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between bg-halftone-cobalt/10 brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 01</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            <!-- Slot 1 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between bg-halftone-cobalt/10 brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">01 // ANNOUNCEMENT</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Public Announcement Pubmat
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CHMSU-AMS &bull; PUBLIC ANNOUNCEMENT</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Official community advisories, schedules, and organizational notices formatted for high legibility.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">A.Y. 2026&ndash;2027 PIO</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 02</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 2 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">02 // ACHIEVEMENT</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Member Achievement Feature
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CHMSU-AMS &bull; ACHIEVEMENT FEATURE</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Spotlight layouts celebrating member milestones, academic honors, and competition highlights.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">A.Y. 2026&ndash;2027 PIO</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 03</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 3 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">03 // GREETING</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Member Birthday Greeting Card
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CHMSU-AMS &bull; BIRTHDAY GREETING</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Clean editorial birthday cards crafted for society members with consistent typographic hierarchy.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">A.Y. 2026&ndash;2027 PIO</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 04</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 4 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">04 // ANNOUNCEMENT</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  General Assembly Bulletin
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CHMSU-AMS &bull; PUBLIC ANNOUNCEMENT</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Structured event callouts and briefing cards designed for quick scanning across student feeds.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">A.Y. 2026&ndash;2027 PIO</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 05</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 5 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">05 // ACHIEVEMENT</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Academic &amp; Quiz Bowl Feature
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CHMSU-AMS &bull; ACHIEVEMENT FEATURE</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Recognition graphics highlighting student representatives in regional and national mathematics events.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">A.Y. 2026&ndash;2027 PIO</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 06</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 6 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">06 // GREETING</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Monthly Member Birthday Series
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CHMSU-AMS &bull; BIRTHDAY GREETING</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Cohesive member greeting templates balancing playful accent marks with sharp Swiss grid alignment.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">A.Y. 2026&ndash;2027 PIO</span>
+              </div>
             </div>
           </div>
         </div>
@@ -369,38 +469,115 @@
               <span class="w-3 h-3 bg-ink inline-block"></span>
               Logos &amp; Identity Concepts
             </h3>
-            <span class="font-mono text-xs text-ink/70">Including the Grade 12 Science High School film production studio logo and AXIOMS team logo.</span>
+            <span class="font-mono text-xs text-ink/75">Select marks and identity concepts including the Grade 12 Science High School film production studio logo and AXIOMS team logo.</span>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 01</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            <!-- Slot 1 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">01 // FILM STUDIO</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  G12 Sci High Film Production Logo
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">IDENTITY &bull; FILM PRODUCTION</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Studio emblem built for Grade 12 Science High School film production credits, titles, and reels.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">Logo &amp; Concept</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 02</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 2 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">02 // TEAM MARK</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  AXIOMS Team Logo
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">IDENTITY &bull; AXIOMS TEAM</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Geometric team identity rooted in mathematical axioms, clean symmetry, and bold silhouette contrast.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">Logo &amp; Concept</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 03</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 3 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">03 // MONOGRAM</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Personal Initial Monogram
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CONCEPT &bull; MONOGRAM</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Compact letterform lockup engineered to scale cleanly from small avatars to wide header lockups.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">Logo &amp; Concept</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 04</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 4 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">04 // EMBLEM</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Quantitative Club Badge Concept
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CONCEPT &bull; EMBLEM</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Badge study pairing technical drafting geometry with crisp display lettering.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">Logo &amp; Concept</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 05</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 5 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">05 // WORDMARK</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Editorial Wordmark Study
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CONCEPT &bull; WORDMARK</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Typographic spacing and weight study exploring neo-brutalist rhythm and sharp edge contrast.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">Logo &amp; Concept</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 06</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 6 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">06 // SYSTEM</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Visual Identity Lockup Sheet
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CONCEPT &bull; SYSTEM</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Primary and secondary mark variations tested across light canvas and dark ink backgrounds.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">Logo &amp; Concept</span>
+              </div>
             </div>
           </div>
         </div>
@@ -412,38 +589,115 @@
               <span class="w-3 h-3 bg-cobalt inline-block"></span>
               Digital &amp; Traditional Art
             </h3>
-            <span class="font-mono text-xs text-ink/70">Digital illustrations alongside oil and acrylic pieces.</span>
+            <span class="font-mono text-xs text-ink/75">Select works spanning digital illustration alongside oil and acrylic pieces.</span>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 01</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            <!-- Slot 1 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">01 // DIGITAL</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Digital Character &amp; Scene Study
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">DIGITAL ART &bull; ILLUSTRATION</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Layered digital illustration exploring expressive lighting, value contrast, and clean linework.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">Digital &amp; Traditional</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 02</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 2 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">02 // OIL</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Oil Painting Composition I
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">TRADITIONAL &bull; OIL</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Traditional oil piece focusing on slow blending, tonal depth, and deliberate focal points.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">Digital &amp; Traditional</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 03</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 3 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">03 // ACRYLIC</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Acrylic Color &amp; Texture Piece
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">TRADITIONAL &bull; ACRYLIC</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Acrylic canvas work built with bold brushwork, layered opacity, and tactile surface rhythm.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">Digital &amp; Traditional</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 04</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 4 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">04 // DIGITAL</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Graphic Collage &amp; Halftone Study
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">DIGITAL ART &bull; COLLAGE</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Mixed digital collage combining halftone textures, cut framing, and high-contrast accents.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">Digital &amp; Traditional</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 05</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 5 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">05 // OIL</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Oil Still Life &amp; Light Study
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">TRADITIONAL &bull; OIL</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Observational oil study practicing edge control, warm-cool shifts, and natural light balance.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">Digital &amp; Traditional</span>
+              </div>
             </div>
-            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
-              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 06</span>
-              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
-              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+
+            <!-- Slot 6 -->
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <div class="work-slot-title-bar flex flex-col justify-between h-full">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">06 // ACRYLIC</span>
+                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
+                  Acrylic Expressive Canvas Work
+                </p>
+                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+              </div>
+              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">TRADITIONAL &bull; ACRYLIC</span>
+                <p class="font-mono text-xs leading-relaxed text-canvas/90">
+                  Bold acrylic composition pairing structured shapes with spontaneous brush energy.
+                </p>
+                <span class="font-mono text-[10px] uppercase text-white/60">Digital &amp; Traditional</span>
+              </div>
             </div>
           </div>
         </div>
