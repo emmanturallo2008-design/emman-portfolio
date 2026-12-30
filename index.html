@@ -66,11 +66,6 @@
       background-size: 10px 10px;
     }
 
-    .bg-halftone-white {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.25) 1.25px, transparent 1.25px);
-      background-size: 14px 14px;
-    }
-
     .bg-grid-dark {
       background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
@@ -78,7 +73,7 @@
       background-size: 32px 32px;
     }
 
-    /* Brutalist hover effects */
+    /* Brutalist shadows & hover transitions */
     .brutal-shadow-ink {
       box-shadow: 6px 6px 0 0 var(--ink);
     }
@@ -114,7 +109,7 @@
       animation: spinSlow 40s linear infinite;
     }
 
-    /* Custom scrollbar for fixed-size terminal */
+    /* Custom scrollbar for fixed-height terminal */
     .terminal-scroll::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -126,57 +121,64 @@
       background: #1D4ED8;
     }
 
-    /* Graphic design slot: title-only at rest, project details revealed on hover/focus */
-    .work-slot-details {
+    /* Active nav link underline */
+    .nav-link.is-active {
+      color: var(--cobalt);
+      border-bottom-color: var(--cobalt);
+    }
+
+    /* Graphic design blank slot hover title bar */
+    .slot-hover-label {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(4px);
       transition: opacity 0.18s ease, transform 0.18s ease;
     }
 
-    .group:hover .work-slot-details,
-    .group:focus-within .work-slot-details {
+    .group:hover .slot-hover-label,
+    .group:focus-within .slot-hover-label {
       opacity: 1;
       transform: translateY(0);
-    }
-
-    .work-slot-title-bar {
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .group:hover .work-slot-title-bar,
-    .group:focus-within .work-slot-title-bar {
-      opacity: 0;
-      transform: translateY(-4px);
     }
   </style>
 </head>
 <body class="bg-canvas text-ink antialiased selection:bg-cobalt selection:text-white">
 
   <!-- =========================================================
-       1. FIXED MINIMAL HEADER
+       1. FIXED MINIMAL HEADER + ACTIVE SECTION INDICATOR
        ========================================================= -->
   <header class="fixed top-0 left-0 right-0 z-50 bg-canvas/95 backdrop-blur-sm border-b-2 border-ink">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-      <!-- Left: Cobalt Starburst SVG + EMMAN. logo -->
-      <a href="#top" class="flex items-center gap-2 group shrink-0">
-        <svg class="w-5 h-5 text-cobalt transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
-          <path d="M32 0C33.5 20.5 43.5 30.5 64 32C43.5 33.5 33.5 43.5 32 64C30.5 43.5 20.5 33.5 0 32C20.5 30.5 30.5 20.5 32 0Z" />
-        </svg>
-        <span class="font-display text-lg tracking-wider uppercase text-ink leading-none">
-          EMMAN.
-        </span>
-      </a>
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Left: Cobalt Starburst SVG + EMMAN. logo + Active Section Pill -->
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="#top" class="flex items-center gap-2 group shrink-0">
+          <svg class="w-5 h-5 text-cobalt transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+            <path d="M32 0C33.5 20.5 43.5 30.5 64 32C43.5 33.5 33.5 43.5 32 64C30.5 43.5 20.5 33.5 0 32C20.5 30.5 30.5 20.5 32 0Z" />
+          </svg>
+          <span class="font-display text-lg tracking-wider uppercase text-ink leading-none">
+            EMMAN.
+          </span>
+        </a>
 
-      <!-- Right: Clean Navigation Links -->
+        <!-- Active Section Distinction Badge -->
+        <span
+          id="activeSectionBadge"
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 bg-ink text-white border border-ink font-mono text-[10px] font-bold uppercase tracking-widest shrink-0"
+        >
+          <span class="w-1.5 h-1.5 bg-cobalt inline-block"></span>
+          <span id="activeSectionText">HOME</span>
+        </span>
+      </div>
+
+      <!-- Right: Clean Navigation Links (About before Graphic Designs) -->
       <nav class="hidden md:flex items-center gap-7 font-mono text-xs font-bold tracking-widest uppercase">
-        <a href="#graphic-designs" class="hover:text-cobalt transition-colors py-1 border-b-2 border-transparent hover:border-cobalt">Graphic Designs</a>
-        <a href="#math-code" class="hover:text-cobalt transition-colors py-1 border-b-2 border-transparent hover:border-cobalt">Math &amp; Code</a>
-        <a href="#about" class="hover:text-cobalt transition-colors py-1 border-b-2 border-transparent hover:border-cobalt">About</a>
-        <a href="#contact" class="hover:text-cobalt transition-colors py-1 border-b-2 border-transparent hover:border-cobalt">Contact</a>
+        <a href="#about" data-nav="about" class="nav-link hover:text-cobalt transition-colors py-1 border-b-2 border-transparent hover:border-cobalt">About</a>
+        <a href="#graphic-designs" data-nav="graphic-designs" class="nav-link hover:text-cobalt transition-colors py-1 border-b-2 border-transparent hover:border-cobalt">Graphic Designs</a>
+        <a href="#math-code" data-nav="math-code" class="nav-link hover:text-cobalt transition-colors py-1 border-b-2 border-transparent hover:border-cobalt">Math &amp; Code</a>
+        <a href="#contact" data-nav="contact" class="nav-link hover:text-cobalt transition-colors py-1 border-b-2 border-transparent hover:border-cobalt">Contact</a>
       </nav>
 
       <!-- Mobile Menu Button -->
-      <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 border-2 border-ink bg-white hover:bg-cobalt hover:text-white transition-colors cursor-pointer">
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 border-2 border-ink bg-white hover:bg-cobalt hover:text-white transition-colors cursor-pointer shrink-0">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
           <path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -185,10 +187,10 @@
 
     <!-- Mobile Dropdown -->
     <div id="mobileMenu" class="hidden md:hidden border-t-2 border-ink bg-canvas px-5 py-4 space-y-3 font-mono text-xs font-bold tracking-widest uppercase">
-      <a href="#graphic-designs" class="mobile-link block py-2 border-b border-ink/15 hover:text-cobalt">Graphic Designs</a>
-      <a href="#math-code" class="mobile-link block py-2 border-b border-ink/15 hover:text-cobalt">Math &amp; Code</a>
-      <a href="#about" class="mobile-link block py-2 border-b border-ink/15 hover:text-cobalt">About</a>
-      <a href="#contact" class="mobile-link block py-2 text-cobalt">Contact</a>
+      <a href="#about" data-nav="about" class="mobile-link nav-link block py-2 border-b border-ink/15 hover:text-cobalt">01 // About</a>
+      <a href="#graphic-designs" data-nav="graphic-designs" class="mobile-link nav-link block py-2 border-b border-ink/15 hover:text-cobalt">02 // Graphic Designs</a>
+      <a href="#math-code" data-nav="math-code" class="mobile-link nav-link block py-2 border-b border-ink/15 hover:text-cobalt">03 // Math &amp; Code</a>
+      <a href="#contact" data-nav="contact" class="mobile-link nav-link block py-2 text-cobalt">04 // Contact</a>
     </div>
   </header>
 
@@ -197,7 +199,7 @@
     <!-- =========================================================
          2. HERO SECTION (Name + Portrait Side-by-Side Above the Fold)
          ========================================================= -->
-    <section id="hero" class="relative overflow-hidden bg-canvas border-b-2 border-ink min-h-[calc(100vh-72px)] max-h-[820px] flex items-center py-8 sm:py-10">
+    <section id="hero" data-section="HOME" class="relative overflow-hidden bg-canvas border-b-2 border-ink min-h-[calc(100vh-64px)] max-h-[820px] flex items-center py-8 sm:py-10">
       <!-- Left vertical cobalt accent strip -->
       <div class="hidden sm:block absolute left-0 top-0 bottom-0 w-3 bg-cobalt"></div>
 
@@ -206,7 +208,7 @@
       <div class="pointer-events-none absolute bottom-0 left-3 w-48 h-48 bg-halftone-ink opacity-10"></div>
 
       <!-- Thin orbital SVG wireframe background -->
-      <svg class="pointer-events-none absolute -right-28 top-1/2 -translate-y-1/2 w-[540px] h-[540px] text-cobalt/15" viewBox="0 0 500 500" fill="none">
+      <svg class="pointer-events-none absolute -right-28 top-1/2 -translate-y-1/2 w-[540px] h-[540px] text-cobalt/15" viewBox="0 0 500 500" fill="none" aria-hidden="true">
         <ellipse cx="250" cy="250" rx="225" ry="82" stroke="currentColor" stroke-width="1.25" transform="rotate(-24 250 250)" />
         <circle cx="250" cy="250" r="195" stroke="#0D0E12" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="5 5" />
       </svg>
@@ -229,35 +231,32 @@
             <span class="h-[2px] bg-ink flex-1"></span>
           </div>
 
-          <!-- TOP ROW: Name on the Left + Compact Portrait Directly Beside It on ALL Screens -->
+          <!-- Horizontal Row: Name on Left + Compact Portrait Directly Beside It on ALL Screens -->
           <div class="flex flex-row items-center justify-between gap-4 sm:gap-8">
-            <!-- Left: Main Display Name -->
             <div class="min-w-0 flex-1">
-              <h1 class="font-display text-[clamp(1.75rem,6.2vw,4.85rem)] leading-[0.94] uppercase tracking-tight text-ink">
+              <h1 class="font-display text-[clamp(1.7rem,6vw,4.75rem)] leading-[0.94] uppercase tracking-tight text-ink">
                 EMMANUEL<br />
                 <span class="text-cobalt drop-shadow-[4px_4px_0_#0D0E12] sm:drop-shadow-[5px_5px_0_#0D0E12]">TURALLO</span>
               </h1>
             </div>
 
-            <!-- Right: Compact Square/Portrait Profile Image Frame -->
+            <!-- Compact Halftone-Framed Portrait Slot -->
             <div class="relative shrink-0">
-              <!-- Small Cobalt Starburst Accent -->
               <svg class="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 w-7 h-7 sm:w-9 sm:h-9 text-cobalt z-20 animate-spin-slow" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
                 <path d="M32 0C33.8 20 44 30.2 64 32C44 33.8 33.8 44 32 64C30.2 44 20 33.8 0 32C20 30.2 30.2 20 32 0Z" />
               </svg>
 
-              <!-- Cobalt Halftone Framed Portrait Box -->
-              <div class="w-28 h-28 sm:w-40 sm:h-40 md:w-48 md:h-48 border-2 border-ink bg-canvas bg-halftone-cobalt/20 p-1.5 sm:p-2 shadow-[5px_5px_0_#0D0E12] flex flex-col">
+              <div class="w-24 h-24 sm:w-36 sm:h-36 md:w-44 md:h-44 border-2 border-ink bg-canvas bg-halftone-cobalt/20 p-1.5 sm:p-2 shadow-[5px_5px_0_#0D0E12] flex flex-col">
                 <!--
                   DROP YOUR PROFILE IMAGE HERE:
-                  Replace the placeholder <div> below with:
-                  <img src="your-photo.jpg" alt="Emmanuel B. Turallo" class="w-full h-full object-cover border border-ink" />
+                  Replace the <div> below with:
+                  <img src="assets/profile.jpg" alt="Emmanuel B. Turallo" class="w-full h-full object-cover border border-ink" />
                 -->
-                <div class="w-full h-full border-2 border-dashed border-ink/40 bg-white/85 flex flex-col items-center justify-center text-center p-2">
-                  <span class="font-display text-2xl sm:text-4xl md:text-5xl text-cobalt leading-none drop-shadow-[3px_3px_0_#0D0E12]">
+                <div class="w-full h-full border-2 border-dashed border-ink/40 bg-white/85 flex flex-col items-center justify-center text-center p-1.5">
+                  <span class="font-display text-xl sm:text-4xl text-cobalt leading-none drop-shadow-[2px_2px_0_#0D0E12]">
                     EBT
                   </span>
-                  <span class="mt-1.5 sm:mt-2 px-1.5 sm:px-2 py-0.5 bg-ink text-white font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-wider">
+                  <span class="mt-1 sm:mt-2 px-1.5 py-0.5 bg-ink text-white font-mono text-[7px] sm:text-[9px] font-bold uppercase tracking-wider">
                     Drop Photo
                   </span>
                 </div>
@@ -270,7 +269,7 @@
             Applied Mathematics student pairing structured logic with sharp visual design.
           </p>
 
-          <!-- Compact 2x2 Social Proof Strip -->
+          <!-- 4 Social Proof Badges -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
             <div class="bg-canvas border-2 border-ink px-3 py-2.5 flex items-center gap-2">
               <span class="w-2 h-2 bg-cobalt shrink-0"></span>
@@ -316,268 +315,345 @@
     </section>
 
     <!-- =========================================================
-         3. SECTION 01 // GRAPHIC DESIGNS (#graphic-designs)
+         3. SECTION 01 // ABOUT ME (#about)
          ========================================================= -->
-    <section id="graphic-designs" class="relative bg-canvas text-ink overflow-hidden border-b-2 border-ink py-20 sm:py-24">
-      <!-- Oversized faint cobalt background accent text "VISUALS" -->
-      <div class="pointer-events-none select-none absolute top-2 left-1/2 -translate-x-1/2 w-full text-center overflow-hidden">
+    <section id="about" data-section="01 // ABOUT" class="relative bg-white text-ink border-b-2 border-ink">
+      <!-- Section Distinction Bar -->
+      <div class="bg-ink text-white border-b-2 border-ink">
+        <div class="max-w-6xl mx-auto px-5 sm:px-10 py-2.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 bg-cobalt inline-block"></span>
+            <span class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em]">
+              SECTION 01 // ABOUT ME
+            </span>
+          </div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-white/60">PROFILE &bull; MILESTONES &bull; TOOLS</span>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-10 py-16 sm:py-20">
+        <!-- Header & Direct Bio -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 border-b-2 border-ink pb-12 mb-12">
+          <div class="lg:col-span-5">
+            <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-ink leading-none">
+              ABOUT ME
+            </h2>
+            <p class="mt-3 font-mono text-xs uppercase tracking-widest text-cobalt font-bold">
+              CHMSU-TALISAY &bull; BS APPLIED MATHEMATICS
+            </p>
+          </div>
+          <div class="lg:col-span-7 flex items-center">
+            <p class="font-mono text-sm sm:text-[15px] leading-relaxed text-slateInk">
+              First-year BS Applied Mathematics student at CHMSU-Talisay and Public Information Officer (PIO) for CHMSU-AMS (A.Y. 2026&ndash;2027). Focused on Python, mathematical computation, and clear visual design.
+            </p>
+          </div>
+        </div>
+
+        <!-- Achievements & Milestones (3 Cards with Blank Image Slots) -->
+        <div class="mb-14">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-3 h-3 bg-cobalt inline-block shrink-0"></span>
+            <h3 class="font-display text-xl sm:text-2xl uppercase tracking-wide text-ink">
+              Achievements &amp; Milestones
+            </h3>
+            <span class="h-[2px] bg-ink flex-1"></span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Achievement 1 -->
+            <article class="bg-canvas border-2 border-ink brutal-card p-4 flex flex-col gap-3">
+              <!-- Blank Image Slot (aspect-video) -->
+              <div class="aspect-video w-full bg-white border-2 border-dashed border-ink/40 flex flex-col items-center justify-center text-center p-2">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-ink/50">Drop Image</span>
+              </div>
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt block mb-1">A.Y. 2026&ndash;2027</span>
+                <h4 class="font-display text-base uppercase text-ink leading-tight">PIO &bull; CHMSU-AMS</h4>
+                <p class="font-mono text-xs text-slateInk/80 mt-1">Public Information Officer</p>
+              </div>
+            </article>
+
+            <!-- Achievement 2 -->
+            <article class="bg-canvas border-2 border-ink brutal-card p-4 flex flex-col gap-3">
+              <!-- Blank Image Slot (aspect-video) -->
+              <div class="aspect-video w-full bg-white border-2 border-dashed border-ink/40 flex flex-col items-center justify-center text-center p-2">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-ink/50">Drop Image</span>
+              </div>
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt block mb-1">PROVINCIAL</span>
+                <h4 class="font-display text-base uppercase text-ink leading-tight">30th PSQ Competitor</h4>
+                <p class="font-mono text-xs text-slateInk/80 mt-1">Provincial Statistics Quiz</p>
+              </div>
+            </article>
+
+            <!-- Achievement 3 -->
+            <article class="bg-canvas border-2 border-ink brutal-card p-4 flex flex-col gap-3">
+              <!-- Blank Image Slot (aspect-video) -->
+              <div class="aspect-video w-full bg-white border-2 border-dashed border-ink/40 flex flex-col items-center justify-center text-center p-2">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-ink/50">Drop Image</span>
+              </div>
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt block mb-1">SENIOR HIGH</span>
+                <h4 class="font-display text-base uppercase text-ink leading-tight">STEM With Honors</h4>
+                <p class="font-mono text-xs text-slateInk/80 mt-1">NONSHS Graduate</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tools I Use (9 Stylized Recognizable Inline SVG Logos) -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-3 h-3 bg-ink inline-block shrink-0"></span>
+            <h3 class="font-display text-xl sm:text-2xl uppercase tracking-wide text-ink">
+              Tools I Use
+            </h3>
+            <span class="h-[2px] bg-ink flex-1"></span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+            <!-- Python -->
+            <div class="bg-canvas border-2 border-ink px-3.5 py-3 flex items-center gap-3 brutal-card">
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2C9.2 2 9 3.2 9 4.5V7h6v1H6.5C4.6 8 3 9.4 3 12s1.5 4 3.5 4H8v-2.2c0-1.9 1.5-3.3 3.5-3.3h4.5c1.1 0 2-.9 2-2V4.5C18 3 16.2 2 12 2Zm-1.5 2.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z" fill="#1D4ED8"/>
+                <path d="M12 22c2.8 0 3-1.2 3-2.5V17H9v-1h8.5c1.9 0 3.5-1.4 3.5-4s-1.5-4-3.5-4H16v2.2c0 1.9-1.5 3.3-3.5 3.3H8c-1.1 0-2 .9-2 2v4c0 1.5 1.8 2.5 6 2.5Zm1.5-2.2a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z" fill="#0D0E12"/>
+              </svg>
+              <span class="font-mono text-xs font-bold uppercase tracking-wide">Python</span>
+            </div>
+
+            <!-- Canva -->
+            <div class="bg-canvas border-2 border-ink px-3.5 py-3 flex items-center gap-3 brutal-card">
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="#1D4ED8" stroke="#0D0E12" stroke-width="1.5"/>
+                <text x="12" y="16" text-anchor="middle" fill="#FFFFFF" font-family="'Playfair Display', serif" font-style="italic" font-weight="800" font-size="11">C</text>
+              </svg>
+              <span class="font-mono text-xs font-bold uppercase tracking-wide">Canva</span>
+            </div>
+
+            <!-- IbisPaint -->
+            <div class="bg-canvas border-2 border-ink px-3.5 py-3 flex items-center gap-3 brutal-card">
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="4" fill="#0D0E12"/>
+                <path d="M16.8 5.8a2 2 0 0 1 2.8 2.8L11 17.2l-3.8 1 1-3.8 8.6-8.6Z" fill="#FFFFFF"/>
+                <path d="M7.2 18.2c.9-1.2 1.8-1.4 2.7-.8" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span class="font-mono text-xs font-bold uppercase tracking-wide">IbisPaint</span>
+            </div>
+
+            <!-- CapCut -->
+            <div class="bg-canvas border-2 border-ink px-3.5 py-3 flex items-center gap-3 brutal-card">
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#0D0E12" stroke-width="1.8"/>
+                <path d="M6 8l12 8M18 8L6 16" stroke="#0D0E12" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M6 8h5M6 16h5" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="font-mono text-xs font-bold uppercase tracking-wide">CapCut</span>
+            </div>
+
+            <!-- VS Code -->
+            <div class="bg-canvas border-2 border-ink px-3.5 py-3 flex items-center gap-3 brutal-card">
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M17.5 2.5L9 10.3 4.8 7 3 8.2v7.6L4.8 17 9 13.7l8.5 7.8L21 19.8V4.2l-3.5-1.7Zm0 4.6v9.8l-5.7-4.9 5.7-4.9Z" fill="#1D4ED8" stroke="#0D0E12" stroke-width="1"/>
+              </svg>
+              <span class="font-mono text-xs font-bold uppercase tracking-wide">VS Code</span>
+            </div>
+
+            <!-- Notion -->
+            <div class="bg-canvas border-2 border-ink px-3.5 py-3 flex items-center gap-3 brutal-card">
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" fill="#FFFFFF" stroke="#0D0E12" stroke-width="2"/>
+                <path d="M8 17V7l8 10V7" stroke="#0D0E12" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+              </svg>
+              <span class="font-mono text-xs font-bold uppercase tracking-wide">Notion</span>
+            </div>
+
+            <!-- Google Workspace -->
+            <div class="bg-canvas border-2 border-ink px-3.5 py-3 flex items-center gap-3 brutal-card">
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4c-.2 1.2-.9 2.2-1.9 2.9v2.4h3.1c1.8-1.7 3-4.1 3-7.2Z" fill="#1D4ED8"/>
+                <path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.1-2.4c-.9.6-2 .9-3.5.9-2.7 0-5-1.8-5.8-4.3H3v2.5C4.7 19.7 8.1 22 12 22Z" fill="#16A34A"/>
+                <path d="M6.2 13.8c-.2-.6-.3-1.2-.3-1.8s.1-1.2.3-1.8V7.7H3C2.4 9 2 10.4 2 12s.4 3 1 4.3l3.2-2.5Z" fill="#EAB308"/>
+                <path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 2.9 14.7 2 12 2 8.1 2 4.7 4.3 3 7.7l3.2 2.5C7 7.7 9.3 5.9 12 5.9Z" fill="#DC2626"/>
+              </svg>
+              <span class="font-mono text-xs font-bold uppercase tracking-wide leading-tight">Google<br/>Workspace</span>
+            </div>
+
+            <!-- Claude -->
+            <div class="bg-canvas border-2 border-ink px-3.5 py-3 flex items-center gap-3 brutal-card">
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <g stroke="#D97757" stroke-width="2.1" stroke-linecap="round">
+                  <line x1="12" y1="2.5" x2="12" y2="21.5"/>
+                  <line x1="2.5" y1="12" x2="21.5" y2="12"/>
+                  <line x1="5.2" y1="5.2" x2="18.8" y2="18.8"/>
+                  <line x1="18.8" y1="5.2" x2="5.2" y2="18.8"/>
+                  <line x1="7.8" y1="3.4" x2="16.2" y2="20.6"/>
+                  <line x1="20.6" y1="7.8" x2="3.4" y2="16.2"/>
+                </g>
+                <circle cx="12" cy="12" r="2.2" fill="#D97757"/>
+              </svg>
+              <span class="font-mono text-xs font-bold uppercase tracking-wide">Claude</span>
+            </div>
+
+            <!-- Gemini AI -->
+            <div class="bg-canvas border-2 border-ink px-3.5 py-3 flex items-center gap-3 brutal-card">
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="geminiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1D4ED8"/>
+                    <stop offset="60%" stop-color="#6366F1"/>
+                    <stop offset="100%" stop-color="#0D0E12"/>
+                  </linearGradient>
+                </defs>
+                <path d="M12 1.5C12.8 7.5 16.5 11.2 22.5 12C16.5 12.8 12.8 16.5 12 22.5C11.2 16.5 7.5 12.8 1.5 12C7.5 11.2 11.2 7.5 12 1.5Z" fill="url(#geminiGrad)"/>
+              </svg>
+              <span class="font-mono text-xs font-bold uppercase tracking-wide">Gemini AI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SECTION 02 // GRAPHIC DESIGNS (#graphic-designs)
+         ========================================================= -->
+    <section id="graphic-designs" data-section="02 // GRAPHIC DESIGNS" class="relative bg-canvas text-ink overflow-hidden border-b-2 border-ink">
+      <!-- Section Distinction Bar -->
+      <div class="bg-cobalt text-white border-b-2 border-ink">
+        <div class="max-w-6xl mx-auto px-5 sm:px-10 py-2.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 bg-white inline-block"></span>
+            <span class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em]">
+              SECTION 02 // GRAPHIC DESIGNS
+            </span>
+          </div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-white/80">18 BLANK SLOTS</span>
+        </div>
+      </div>
+
+      <!-- Faint background display accent -->
+      <div class="pointer-events-none select-none absolute top-14 left-1/2 -translate-x-1/2 w-full text-center overflow-hidden">
         <span class="font-serif italic font-black text-[clamp(4.5rem,18vw,14rem)] leading-none text-cobalt/10 tracking-tight whitespace-nowrap">
           VISUALS
         </span>
       </div>
 
-      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-10">
-        <!-- Section Header -->
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-10 py-16 sm:py-20">
+        <!-- Single Clear Header (No Duplicate "Selected Works" Label Above) -->
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-ink pb-5 mb-14">
-          <div>
-            <span class="font-mono text-xs font-bold tracking-[0.22em] text-cobalt uppercase block mb-2">
-              01 // PORTFOLIO
-            </span>
-            <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-ink leading-none">
-              GRAPHIC DESIGNS
-            </h2>
-          </div>
+          <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-ink leading-none">
+            GRAPHIC DESIGNS
+          </h2>
           <p class="font-mono text-xs text-slateInk max-w-md leading-relaxed">
-            Selected works across CHMSU-AMS publications, brand logos, identity concepts, and digital &amp; traditional arts. Hover any slot to inspect project notes.
+            Selected works across publications, logos, concepts, and arts.
           </p>
         </div>
 
         <!-- Category 1: CHMSU-AMS Publications -->
-        <div class="mb-16">
+        <div class="mb-14">
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
             <h3 class="font-display text-xl sm:text-2xl uppercase tracking-wide text-ink flex items-center gap-2">
-              <span class="w-3 h-3 bg-cobalt inline-block"></span>
+              <span class="w-3 h-3 bg-cobalt inline-block shrink-0"></span>
               CHMSU-AMS Publications
             </h3>
-            <span class="font-mono text-xs text-ink/75">PIO releases for CHMSU-AMS (A.Y. 2026&ndash;2027): public announcements, achievement features, and member birthday greetings.</span>
+            <span class="font-mono text-xs text-ink/70">Announcements, achievement features, and birthday greetings.</span>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
-            <!-- Slot 1 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between bg-halftone-cobalt/10 brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">01 // ANNOUNCEMENT</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Public Announcement Pubmat
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">01</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CHMSU-AMS &bull; PUBLIC ANNOUNCEMENT</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Official community advisories, schedules, and organizational notices formatted for high legibility.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">A.Y. 2026&ndash;2027 PIO</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 01 &bull; Publication</span>
             </div>
-
-            <!-- Slot 2 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">02 // ACHIEVEMENT</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Member Achievement Feature
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">02</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CHMSU-AMS &bull; ACHIEVEMENT FEATURE</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Spotlight layouts celebrating member milestones, academic honors, and competition highlights.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">A.Y. 2026&ndash;2027 PIO</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 02 &bull; Publication</span>
             </div>
-
-            <!-- Slot 3 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">03 // GREETING</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Member Birthday Greeting Card
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">03</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CHMSU-AMS &bull; BIRTHDAY GREETING</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Clean editorial birthday cards crafted for society members with consistent typographic hierarchy.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">A.Y. 2026&ndash;2027 PIO</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 03 &bull; Publication</span>
             </div>
-
-            <!-- Slot 4 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">04 // ANNOUNCEMENT</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  General Assembly Bulletin
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">04</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CHMSU-AMS &bull; PUBLIC ANNOUNCEMENT</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Structured event callouts and briefing cards designed for quick scanning across student feeds.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">A.Y. 2026&ndash;2027 PIO</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 04 &bull; Publication</span>
             </div>
-
-            <!-- Slot 5 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">05 // ACHIEVEMENT</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Academic &amp; Quiz Bowl Feature
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">05</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CHMSU-AMS &bull; ACHIEVEMENT FEATURE</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Recognition graphics highlighting student representatives in regional and national mathematics events.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">A.Y. 2026&ndash;2027 PIO</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 05 &bull; Publication</span>
             </div>
-
-            <!-- Slot 6 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">06 // GREETING</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Monthly Member Birthday Series
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">06</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CHMSU-AMS &bull; BIRTHDAY GREETING</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Cohesive member greeting templates balancing playful accent marks with sharp Swiss grid alignment.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">A.Y. 2026&ndash;2027 PIO</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 06 &bull; Publication</span>
             </div>
           </div>
         </div>
 
         <!-- Category 2: Logos & Identity Concepts -->
-        <div class="mb-16">
+        <div class="mb-14">
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
             <h3 class="font-display text-xl sm:text-2xl uppercase tracking-wide text-ink flex items-center gap-2">
-              <span class="w-3 h-3 bg-ink inline-block"></span>
+              <span class="w-3 h-3 bg-ink inline-block shrink-0"></span>
               Logos &amp; Identity Concepts
             </h3>
-            <span class="font-mono text-xs text-ink/75">Selected works and identity concepts including the Grade 12 Science High School film production studio logo and AXIOMS team logo.</span>
+            <span class="font-mono text-xs text-ink/70">G12 Sci High film production logo, AXIOMS team logo, and concepts.</span>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
-            <!-- Slot 1 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">01 // FILM STUDIO</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  G12 Sci High Film Production Logo
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">01</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">IDENTITY &bull; FILM PRODUCTION</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Studio emblem built for Grade 12 Science High School film production credits, titles, and reels.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">Logo &amp; Concept</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 01 &bull; Logo</span>
             </div>
-
-            <!-- Slot 2 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">02 // TEAM MARK</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  AXIOMS Team Logo
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">02</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">IDENTITY &bull; AXIOMS TEAM</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Geometric team identity rooted in mathematical axioms, clean symmetry, and bold silhouette contrast.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">Logo &amp; Concept</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 02 &bull; Logo</span>
             </div>
-
-            <!-- Slot 3 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">03 // MONOGRAM</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Personal Initial Monogram
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">03</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CONCEPT &bull; MONOGRAM</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Compact letterform lockup engineered to scale cleanly from small avatars to wide header lockups.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">Logo &amp; Concept</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 03 &bull; Logo</span>
             </div>
-
-            <!-- Slot 4 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">04 // EMBLEM</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Quantitative Club Badge Concept
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">04</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CONCEPT &bull; EMBLEM</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Badge study pairing technical drafting geometry with crisp display lettering.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">Logo &amp; Concept</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 04 &bull; Logo</span>
             </div>
-
-            <!-- Slot 5 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">05 // WORDMARK</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Editorial Wordmark Study
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">05</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CONCEPT &bull; WORDMARK</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Typographic spacing and weight study exploring neo-brutalist rhythm and sharp edge contrast.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">Logo &amp; Concept</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 05 &bull; Logo</span>
             </div>
-
-            <!-- Slot 6 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">06 // SYSTEM</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Visual Identity Lockup Sheet
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">06</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">CONCEPT &bull; SYSTEM</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Primary and secondary mark variations tested across light canvas and dark ink backgrounds.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">Logo &amp; Concept</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 06 &bull; Logo</span>
             </div>
           </div>
         </div>
@@ -586,118 +662,53 @@
         <div>
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
             <h3 class="font-display text-xl sm:text-2xl uppercase tracking-wide text-ink flex items-center gap-2">
-              <span class="w-3 h-3 bg-cobalt inline-block"></span>
+              <span class="w-3 h-3 bg-cobalt inline-block shrink-0"></span>
               Digital &amp; Traditional Art
             </h3>
-            <span class="font-mono text-xs text-ink/75">Selected works spanning digital illustration alongside oil and acrylic pieces.</span>
+            <span class="font-mono text-xs text-ink/70">Digital illustrations and oil/acrylic paintings.</span>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
-            <!-- Slot 1 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">01 // DIGITAL</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Digital Character &amp; Scene Study
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">01</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">DIGITAL ART &bull; ILLUSTRATION</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Layered digital illustration exploring expressive lighting, value contrast, and clean linework.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">Digital &amp; Traditional</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 01 &bull; Artwork</span>
             </div>
-
-            <!-- Slot 2 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">02 // OIL</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Oil Painting Composition I
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">02</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">TRADITIONAL &bull; OIL</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Traditional oil piece focusing on slow blending, tonal depth, and deliberate focal points.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">Digital &amp; Traditional</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 02 &bull; Artwork</span>
             </div>
-
-            <!-- Slot 3 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">03 // ACRYLIC</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Acrylic Color &amp; Texture Piece
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">03</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">TRADITIONAL &bull; ACRYLIC</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Acrylic canvas work built with bold brushwork, layered opacity, and tactile surface rhythm.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">Digital &amp; Traditional</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 03 &bull; Artwork</span>
             </div>
-
-            <!-- Slot 4 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">04 // DIGITAL</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Graphic Collage &amp; Halftone Study
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">04</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">DIGITAL ART &bull; COLLAGE</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Mixed digital collage combining halftone textures, cut framing, and high-contrast accents.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">Digital &amp; Traditional</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 04 &bull; Artwork</span>
             </div>
-
-            <!-- Slot 5 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">05 // OIL</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Oil Still Life &amp; Light Study
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">05</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">TRADITIONAL &bull; OIL</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Observational oil study practicing edge control, warm-cool shifts, and natural light balance.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">Digital &amp; Traditional</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 05 &bull; Artwork</span>
             </div>
-
-            <!-- Slot 6 -->
-            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-4 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
-              <div class="work-slot-title-bar flex flex-col justify-between h-full">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">06 // ACRYLIC</span>
-                <p class="font-display text-sm sm:text-base uppercase text-ink leading-snug">
-                  Acrylic Expressive Canvas Work
-                </p>
-                <span class="font-mono text-[10px] text-ink/50">Hover for details +</span>
+            <div tabindex="0" class="group relative aspect-square bg-white border-2 border-ink p-3 flex flex-col justify-between brutal-card focus:outline-none focus:ring-2 focus:ring-cobalt">
+              <span class="font-mono text-[10px] font-bold text-cobalt">06</span>
+              <div class="flex-1 my-2 border-2 border-dashed border-ink/30 flex items-center justify-center">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40">Drop Image</span>
               </div>
-              <div class="work-slot-details absolute inset-0 bg-ink text-white p-4 flex flex-col justify-between border-2 border-cobalt pointer-events-none">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">TRADITIONAL &bull; ACRYLIC</span>
-                <p class="font-mono text-xs leading-relaxed text-canvas/90">
-                  Bold acrylic composition pairing structured shapes with spontaneous brush energy.
-                </p>
-                <span class="font-mono text-[10px] uppercase text-white/60">Digital &amp; Traditional</span>
-              </div>
+              <span class="slot-hover-label font-mono text-[10px] font-bold uppercase tracking-wider text-ink truncate">Slot 06 &bull; Artwork</span>
             </div>
           </div>
         </div>
@@ -705,610 +716,357 @@
     </section>
 
     <!-- =========================================================
-         4. SECTION 02 // MATH & CODE (#math-code, Cobalt #002BFF)
+         5. SECTION 03 // MATH & CODE (#math-code)
          ========================================================= -->
-    <section id="math-code" class="relative bg-cobalt text-white overflow-hidden border-b-2 border-ink py-20 sm:py-24">
-      <!-- Cascading Outlined Starburst SVGs -->
-      <svg class="hidden md:block pointer-events-none absolute -right-12 top-12 w-72 h-72 text-white/25" viewBox="0 0 180 120" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M40 10 L50 45 L85 35 L58 60 L75 95 L42 75 L15 100 L25 65 L0 45 L32 45 Z" />
-        <path transform="translate(26, 0)" d="M40 10 L50 45 L85 35 L58 60 L75 95 L42 75 L15 100 L25 65 L0 45 L32 45 Z" />
-        <path transform="translate(52, 0)" d="M40 10 L50 45 L85 35 L58 60 L75 95 L42 75 L15 100 L25 65 L0 45 L32 45 Z" />
-      </svg>
-
-      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-10">
-        <!-- Section Title -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-white/35 pb-5 mb-12">
-          <div>
-            <span class="inline-block font-mono text-xs font-bold tracking-[0.22em] text-ink bg-white px-2.5 py-1 mb-3">
-              02 // QUANTITATIVE &amp; CODE
+    <section id="math-code" data-section="03 // MATH & CODE" class="relative bg-bandDark text-white bg-grid-dark border-b-2 border-ink">
+      <!-- Section Distinction Bar -->
+      <div class="bg-ink text-white border-b-2 border-white/15">
+        <div class="max-w-6xl mx-auto px-5 sm:px-10 py-2.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 bg-cobalt inline-block"></span>
+            <span class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em]">
+              SECTION 03 // MATH &amp; CODE
             </span>
-            <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide leading-none text-white drop-shadow-[5px_5px_0_#0D0E12]">
-              MATH &amp; CODE
-            </h2>
           </div>
-          <p class="font-mono text-xs text-white/90 max-w-sm">
-            Preview modeling structures or run the full interactive Python CLI checkout below.
+          <span class="font-mono text-[10px] uppercase tracking-widest text-white/60">MODALS &bull; CLI SIMULATOR</span>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-10 py-16 sm:py-20">
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-white/20 pb-5 mb-12">
+          <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-white leading-none">
+            MATH &amp; CODE
+          </h2>
+          <p class="font-mono text-xs text-white/75 max-w-md leading-relaxed">
+            Academic math outputs and interactive Python CLI logic.
           </p>
         </div>
 
-        <!-- 3 Work Preview Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <!-- 2 Preview Cards with Clickable Modals -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           <!-- Card 1: Trigonometry Endterm Output -->
-          <div class="bg-white text-ink border-2 border-ink brutal-shadow-ink p-6 flex flex-col justify-between brutal-card-dark">
+          <div class="bg-ink border-2 border-white/25 p-6 brutal-card-dark flex flex-col justify-between gap-4">
             <div>
-              <span class="inline-block px-2 py-0.5 bg-ink text-white font-mono text-[10px] font-bold uppercase mb-3">
-                Applied Math
-              </span>
-              <h3 class="font-display text-xl uppercase leading-tight mb-2">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt block mb-2">MATH // GEOMETRY</span>
+              <h3 class="font-display text-xl sm:text-2xl uppercase tracking-wide text-white">
                 Trigonometry Endterm Output
               </h3>
-              <p class="font-mono text-xs text-slateInk leading-relaxed">
-                Real-life modeling with Law of Sines, Law of Cosines, special right triangles, arc length &amp; sector area.
+              <p class="font-mono text-xs text-white/70 mt-2 leading-relaxed">
+                Structured angle and right-triangle problem solving with diagram verification.
               </p>
             </div>
             <button
               type="button"
-              data-modal="trig"
-              class="open-modal-btn mt-5 w-full py-2.5 bg-cobalt text-white border-2 border-ink font-mono text-xs font-bold uppercase tracking-wider hover:bg-ink transition-colors cursor-pointer"
+              data-modal-open="modalTrig"
+              class="self-start inline-flex items-center gap-2 px-4 py-2.5 bg-cobalt text-white border-2 border-white/80 font-mono text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-ink transition-colors cursor-pointer"
             >
-              Preview Work &rarr;
+              <span>OPEN PREVIEW &rarr;</span>
             </button>
           </div>
 
-          <!-- Card 2: H.A.S.E. IT All CLI Checkout -->
-          <div class="bg-ink text-white border-2 border-white brutal-shadow-ink p-6 flex flex-col justify-between">
+          <!-- Card 2: Quantitative & Python Practice -->
+          <div class="bg-ink border-2 border-white/25 p-6 brutal-card-dark flex flex-col justify-between gap-4">
             <div>
-              <span class="inline-block px-2 py-0.5 bg-cobalt text-white font-mono text-[10px] font-bold uppercase mb-3">
-                Python CLI
-              </span>
-              <h3 class="font-display text-xl uppercase leading-tight mb-2">
-                H.A.S.E. IT All CLI Checkout
-              </h3>
-              <p class="font-mono text-xs text-white/80 leading-relaxed">
-                Interactive 27-item hardware store checkout with input validation, 12% VAT, change computation &amp; receipt log.
-              </p>
-            </div>
-            <a
-              href="#hase-terminal"
-              class="mt-5 w-full py-2.5 bg-white text-ink border-2 border-white font-mono text-xs font-bold uppercase tracking-wider text-center hover:bg-cobalt hover:text-white transition-colors block"
-            >
-              Run Terminal Below &darr;
-            </a>
-          </div>
-
-          <!-- Card 3: Quantitative & Python Practice -->
-          <div class="bg-white text-ink border-2 border-ink brutal-shadow-ink p-6 flex flex-col justify-between brutal-card-dark">
-            <div>
-              <span class="inline-block px-2 py-0.5 bg-cobalt text-white font-mono text-[10px] font-bold uppercase mb-3">
-                Calculus &amp; Code
-              </span>
-              <h3 class="font-display text-xl uppercase leading-tight mb-2">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt block mb-2">CODE // PYTHON</span>
+              <h3 class="font-display text-xl sm:text-2xl uppercase tracking-wide text-white">
                 Quantitative &amp; Python Practice
               </h3>
-              <p class="font-mono text-xs text-slateInk leading-relaxed">
-                Ongoing coursework and exercises across limits, derivatives, and practical Python scripting.
+              <p class="font-mono text-xs text-white/70 mt-2 leading-relaxed">
+                CLI exercises covering loops, validation, dictionaries, and arithmetic workflows.
               </p>
             </div>
             <button
               type="button"
-              data-modal="practice"
-              class="open-modal-btn mt-5 w-full py-2.5 bg-cobalt text-white border-2 border-ink font-mono text-xs font-bold uppercase tracking-wider hover:bg-ink transition-colors cursor-pointer"
+              data-modal-open="modalPython"
+              class="self-start inline-flex items-center gap-2 px-4 py-2.5 bg-white text-ink border-2 border-white font-mono text-xs font-bold uppercase tracking-widest hover:bg-cobalt hover:text-white transition-colors cursor-pointer"
             >
-              Preview Overview &rarr;
+              <span>OPEN PREVIEW &rarr;</span>
             </button>
           </div>
         </div>
 
-        <!-- FIXED-SIZE INTERACTIVE PYTHON TERMINAL (h-[360px], never grows) -->
-        <div id="hase-terminal" class="bg-ink border-2 border-white brutal-shadow-ink overflow-hidden flex flex-col">
-          <!-- Terminal Header Bar -->
-          <div class="flex items-center justify-between gap-3 px-4 py-3 bg-bandDark border-b-2 border-white/20 shrink-0">
-            <div class="flex items-center gap-2 font-mono text-xs text-white truncate">
-              <span class="w-2.5 h-2.5 bg-cobalt inline-block shrink-0"></span>
-              <span class="font-bold truncate">FC1_Endterm_HASE_IT_All.py</span>
+        <!-- Fixed-Height Interactive Python CLI Terminal (H.A.S.E. IT All) -->
+        <div class="border-2 border-white/30 bg-ink brutal-shadow-cobalt overflow-hidden">
+          <!-- Terminal Top Bar -->
+          <div class="bg-cobalt text-white px-4 py-2.5 flex items-center justify-between gap-3 border-b-2 border-ink">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 bg-white inline-block shrink-0"></span>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider truncate">
+                H.A.S.E. IT All — Python CLI Checkout Simulator
+              </span>
             </div>
             <button
               id="termRestartBtn"
               type="button"
-              class="px-3 py-1 bg-cobalt text-white font-mono text-[11px] font-bold uppercase border border-white/40 hover:bg-white hover:text-ink transition-colors cursor-pointer shrink-0"
+              class="px-3 py-1 bg-ink text-white border border-white/40 font-mono text-[10px] font-bold uppercase tracking-widest hover:bg-white hover:text-ink transition-colors shrink-0 cursor-pointer"
             >
               Restart
             </button>
           </div>
 
-          <!-- Fixed-Height Output Window (h-[360px], strictly scrollable, one step at a time) -->
-          <div id="termOutput" class="h-[360px] overflow-y-auto terminal-scroll p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-relaxed text-canvas whitespace-pre-wrap bg-ink"></div>
+          <!-- Fixed-height Scrollable Terminal Screen -->
+          <div class="h-[360px] flex flex-col bg-[#0A0B0E]">
+            <pre
+              id="termOutput"
+              class="terminal-scroll flex-1 overflow-y-auto p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-relaxed text-emerald-300 whitespace-pre-wrap"
+            ></pre>
 
-          <!-- Bottom Input Bar -->
-          <form id="termForm" class="flex items-center gap-2 p-3 bg-bandDark border-t-2 border-white/20 shrink-0">
-            <span class="font-mono text-xs font-bold text-cobalt pl-1 shrink-0">&gt;</span>
-            <input
-              id="termInput"
-              type="text"
-              autocomplete="off"
-              placeholder="Type your response here..."
-              class="flex-1 bg-ink text-white border-2 border-white/25 focus:border-cobalt focus:outline-none px-3 py-2 font-mono text-xs"
-            />
-            <button
-              id="termSubmitBtn"
-              type="submit"
-              class="px-4 py-2 bg-cobalt text-white border-2 border-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-white hover:text-ink transition-colors cursor-pointer shrink-0"
-            >
-              Submit
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         5. SECTION 03 // ABOUT ME (#about, Charcoal #0D0E12)
-         ========================================================= -->
-    <section id="about" class="relative bg-ink bg-grid-dark text-white border-b-2 border-ink py-20 sm:py-24">
-      <div class="max-w-6xl mx-auto px-5 sm:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-14">
-          <div class="lg:col-span-5">
-            <span class="inline-block font-mono text-xs font-bold tracking-[0.22em] text-ink bg-white px-2.5 py-1 mb-4">
-              03 // PROFILE
-            </span>
-            <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide leading-none mb-5">
-              ABOUT <span class="font-serif italic text-cobalt lowercase font-bold">me</span>
-            </h2>
-            <p class="font-serif text-lg sm:text-xl leading-relaxed text-canvas/90">
-              First-year BS Applied Mathematics student at CHMSU-Talisay and Public Information Officer (PIO) for CHMSU-Applied Mathematics Society (A.Y. 2026&ndash;2027). Focused on analytical modeling, statistics, calculus, Python, and visual communication through structured modeling, logical coding, and clear visual hierarchy.
-            </p>
-          </div>
-
-          <!-- 3 Compact Approach Cards -->
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="border-2 border-white/80 bg-bandDark p-5">
-              <span class="font-mono text-[10px] font-bold text-cobalt tracking-widest">03.A</span>
-              <h3 class="font-display text-lg uppercase mt-2 mb-2 text-white">Structured Modeling</h3>
-              <p class="font-mono text-xs text-white/75 leading-relaxed">
-                Real scenarios mapped into clear equations, diagrams, and exact steps.
-              </p>
-            </div>
-            <div class="border-2 border-white/80 bg-bandDark p-5">
-              <span class="font-mono text-[10px] font-bold text-cobalt tracking-widest">03.B</span>
-              <h3 class="font-display text-lg uppercase mt-2 mb-2 text-white">Logical Coding</h3>
-              <p class="font-mono text-xs text-white/75 leading-relaxed">
-                Practical Python scripts with clean validation and readable output.
-              </p>
-            </div>
-            <div class="border-2 border-white bg-cobalt p-5">
-              <span class="font-mono text-[10px] font-bold text-white tracking-widest">03.C</span>
-              <h3 class="font-display text-lg uppercase mt-2 mb-2 text-white">Clear Visual Hierarchy</h3>
-              <p class="font-mono text-xs text-white/95 leading-relaxed">
-                Bold typography, contrast, and balanced layouts built to scan fast.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ACHIEVEMENTS SUBSECTION -->
-        <div class="border-t-2 border-white/20 pt-10 mb-10">
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
-            <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cobalt">
-              Achievements
-            </span>
-            <span class="font-mono text-xs text-white/65">
-              3 core milestones
-            </span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <!-- Achievement 1 -->
-            <div class="border-2 border-white/80 bg-bandDark p-5 flex flex-col justify-between gap-3">
-              <div class="space-y-3">
-                <div class="aspect-video w-full border border-dashed border-white/35 bg-ink/70 flex flex-col items-center justify-center p-2 text-center">
-                  <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">Image Slot 01</span>
-                  <span class="font-mono text-[10px] text-white/60 mt-0.5">CHMSU-AMS PIO</span>
-                </div>
-                <div>
-                  <span class="inline-block px-2 py-0.5 bg-cobalt text-white font-mono text-[10px] font-bold uppercase tracking-widest mb-2">
-                    01 // PIO
-                  </span>
-                  <h3 class="font-display text-lg uppercase text-white leading-snug mb-1">
-                    CHMSU-AMS PIO
-                  </h3>
-                  <p class="font-mono text-xs text-white/75">
-                    A.Y. 2026&ndash;2027 student org comms.
-                  </p>
-                </div>
-              </div>
-              <span class="font-mono text-[10px] uppercase tracking-wider text-cobalt font-bold">
-                A.Y. 2026&ndash;2027
-              </span>
-            </div>
-
-            <!-- Achievement 2 -->
-            <div class="border-2 border-white/80 bg-bandDark p-5 flex flex-col justify-between gap-3">
-              <div class="space-y-3">
-                <div class="aspect-video w-full border border-dashed border-white/35 bg-ink/70 flex flex-col items-center justify-center p-2 text-center">
-                  <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">Image Slot 02</span>
-                  <span class="font-mono text-[10px] text-white/60 mt-0.5">30th PSQ</span>
-                </div>
-                <div>
-                  <span class="inline-block px-2 py-0.5 bg-cobalt text-white font-mono text-[10px] font-bold uppercase tracking-widest mb-2">
-                    02 // COMPETITION
-                  </span>
-                  <h3 class="font-display text-lg uppercase text-white leading-snug mb-1">
-                    30th PSQ Competitor
-                  </h3>
-                  <p class="font-mono text-xs text-white/75">
-                    Provincial statistics quiz contestant.
-                  </p>
-                </div>
-              </div>
-              <span class="font-mono text-[10px] uppercase tracking-wider text-cobalt font-bold">
-                PSQ Provincial
-              </span>
-            </div>
-
-            <!-- Achievement 3 -->
-            <div class="border-2 border-white/80 bg-bandDark p-5 flex flex-col justify-between gap-3">
-              <div class="space-y-3">
-                <div class="aspect-video w-full border border-dashed border-white/35 bg-ink/70 flex flex-col items-center justify-center p-2 text-center">
-                  <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">Image Slot 03</span>
-                  <span class="font-mono text-[10px] text-white/60 mt-0.5">NONSHS STEM</span>
-                </div>
-                <div>
-                  <span class="inline-block px-2 py-0.5 bg-cobalt text-white font-mono text-[10px] font-bold uppercase tracking-widest mb-2">
-                    03 // HONORS
-                  </span>
-                  <h3 class="font-display text-lg uppercase text-white leading-snug mb-1">
-                    STEM With Honors
-                  </h3>
-                  <p class="font-mono text-xs text-white/75">
-                    NONSHS senior high honors graduate.
-                  </p>
-                </div>
-              </div>
-              <span class="font-mono text-[10px] uppercase tracking-wider text-cobalt font-bold">
-                NONSHS
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- TOOLS I USE Row with Inline SVG Icons -->
-        <div class="border-t-2 border-white/20 pt-10">
-          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cobalt block mb-5">
-            Tools I Use
-          </span>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-            <!-- Python -->
-            <div class="border-2 border-white/30 bg-bandDark hover:border-cobalt p-4 flex flex-col items-center gap-2 transition-colors">
-              <svg class="w-8 h-8 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 3c-2.5 0-4 1-4 3v2h4v1H6c-2 0-3 1.5-3 4s1 4 3 4h2v-2c0-2 1.5-3 3.5-3h4.5c1.5 0 2-1 2-2.5V6c0-2-1.5-3-4-3h-2z" />
-                <circle cx="10" cy="6" r="0.8" fill="currentColor" />
-                <path d="M12 21c2.5 0 4-1 4-3v-2h-4v-1h6c2 0 3-1.5 3-4s-1-4-3-4h-2v2c0 2-1.5 3-3.5 3H8c-1.5 0-2 1-2 2.5V18c0 2 1.5 3 4 3h2z" />
-              </svg>
-              <span class="font-mono text-[11px] font-bold uppercase text-white">Python</span>
-            </div>
-
-            <!-- Canva -->
-            <div class="border-2 border-white/30 bg-bandDark hover:border-cobalt p-4 flex flex-col items-center gap-2 transition-colors">
-              <svg class="w-8 h-8 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M15.5 9.2c-.8-1-2-1.5-3.3-1.5-2.5 0-4.2 1.9-4.2 4.3s1.7 4.3 4.2 4.3c1.3 0 2.5-.5 3.3-1.5" stroke-linecap="round" />
-              </svg>
-              <span class="font-mono text-[11px] font-bold uppercase text-white">Canva</span>
-            </div>
-
-            <!-- IbisPaint -->
-            <div class="border-2 border-white/30 bg-bandDark hover:border-cobalt p-4 flex flex-col items-center gap-2 transition-colors">
-              <svg class="w-8 h-8 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 20l4.5-1.2L19 8.3 15.7 5 5.2 15.5 4 20z" stroke-linejoin="round" />
-                <path d="M13.5 7.2l3.3 3.3" />
-              </svg>
-              <span class="font-mono text-[11px] font-bold uppercase text-white">IbisPaint</span>
-            </div>
-
-            <!-- CapCut -->
-            <div class="border-2 border-white/30 bg-bandDark hover:border-cobalt p-4 flex flex-col items-center gap-2 transition-colors">
-              <svg class="w-8 h-8 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 7l16 10M20 7L4 17" stroke-linecap="round" />
-                <rect x="3" y="4" width="18" height="16" rx="2" stroke-opacity="0.4" />
-              </svg>
-              <span class="font-mono text-[11px] font-bold uppercase text-white">CapCut</span>
-            </div>
-
-            <!-- VS Code -->
-            <div class="border-2 border-white/30 bg-bandDark hover:border-cobalt p-4 flex flex-col items-center gap-2 transition-colors">
-              <svg class="w-8 h-8 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M17 3l4 2v14l-4 2-9-9 9-9z" stroke-linejoin="round" />
-                <path d="M8 12L3 8l2-2 3 3m0 6l-3 3-2-2 5-4" stroke-linejoin="round" />
-              </svg>
-              <span class="font-mono text-[11px] font-bold uppercase text-white">VS Code</span>
-            </div>
-
-            <!-- Notion -->
-            <div class="border-2 border-white/30 bg-bandDark hover:border-cobalt p-4 flex flex-col items-center gap-2 transition-colors">
-              <svg class="w-8 h-8 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="4" y="4" width="16" height="16" rx="2" />
-                <path d="M9 16V8l6 8V8" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span class="font-mono text-[11px] font-bold uppercase text-white">Notion</span>
-            </div>
+            <!-- Terminal Input Bar -->
+            <form id="termForm" class="border-t-2 border-white/15 bg-ink px-4 py-3 flex items-center gap-2.5">
+              <span class="font-mono text-xs font-bold text-cobalt shrink-0">&gt;_</span>
+              <input
+                id="termInput"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Type YES or NO"
+                class="flex-1 bg-transparent text-white font-mono text-xs sm:text-sm outline-none placeholder:text-white/35"
+              />
+              <button
+                type="submit"
+                class="px-3.5 py-1.5 bg-cobalt text-white font-mono text-[10px] font-bold uppercase tracking-widest hover:bg-white hover:text-ink transition-colors shrink-0 cursor-pointer"
+              >
+                Enter
+              </button>
+            </form>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         6. SECTION 04 // CONTACT & LINKS (#contact, Main CTA)
+         6. SECTION 04 // CONTACT & LINKS (#contact)
          ========================================================= -->
-    <section id="contact" class="relative bg-canvas text-ink py-20 sm:py-24">
-      <div class="max-w-6xl mx-auto px-5 sm:px-10">
-        <!-- Main Conversion Heading -->
-        <div class="mb-12">
-          <span class="font-mono text-xs font-bold tracking-[0.22em] text-cobalt uppercase block mb-2">
-            04 // CONTACT &amp; LINKS
-          </span>
-          <h2 class="font-display text-3xl sm:text-5xl md:text-6xl uppercase tracking-wide text-ink leading-none">
-            READY TO <span class="text-cobalt">COLLABORATE?</span>
+    <section id="contact" data-section="04 // CONTACT" class="relative bg-canvas text-ink border-b-2 border-ink">
+      <!-- Section Distinction Bar -->
+      <div class="bg-ink text-white border-b-2 border-ink">
+        <div class="max-w-6xl mx-auto px-5 sm:px-10 py-2.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 bg-cobalt inline-block"></span>
+            <span class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em]">
+              SECTION 04 // CONTACT
+            </span>
+          </div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-white/60">DIRECT LINKS</span>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-10 py-16 sm:py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-ink pb-5 mb-10">
+          <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-ink leading-none">
+            CONTACT
           </h2>
+          <p class="font-mono text-xs text-slateInk max-w-sm leading-relaxed">
+            Direct email, profiles, and phone number.
+          </p>
         </div>
 
-        <!-- 4 Brutalist Contact Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           <!-- Email -->
-          <div class="bg-white border-2 border-ink p-6 brutal-shadow-ink flex flex-col justify-between gap-4">
-            <div>
-              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">Email</span>
-              <a href="mailto:emmanturallo2008@gmail.com" class="block font-display text-lg sm:text-xl text-ink hover:text-cobalt break-all mt-1 transition-colors">
+          <div class="bg-white border-2 border-ink p-5 brutal-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt block mb-1">EMAIL</span>
+              <a href="mailto:emmanturallo2008@gmail.com" class="font-mono text-xs sm:text-sm font-bold text-ink hover:text-cobalt break-all">
                 emmanturallo2008@gmail.com
               </a>
             </div>
-            <div class="flex gap-2">
-              <a href="mailto:emmanturallo2008@gmail.com" class="px-4 py-2 bg-cobalt text-white border-2 border-ink font-mono text-[11px] font-bold uppercase hover:bg-ink transition-colors">
-                Send Email
-              </a>
-              <button
-                type="button"
-                data-copy="emmanturallo2008@gmail.com"
-                class="copy-btn px-4 py-2 bg-canvas text-ink border-2 border-ink font-mono text-[11px] font-bold uppercase hover:bg-ink hover:text-white transition-colors cursor-pointer"
-              >
-                Copy
-              </button>
-            </div>
+            <button type="button" data-copy="emmanturallo2008@gmail.com" class="copy-btn px-3.5 py-2 bg-canvas border-2 border-ink font-mono text-[10px] font-bold uppercase tracking-widest hover:bg-cobalt hover:text-white transition-colors shrink-0 cursor-pointer">
+              Copy
+            </button>
           </div>
 
           <!-- LinkedIn -->
-          <a
-            href="https://www.linkedin.com/in/emmanuel-turallo-8433783a8"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="bg-white border-2 border-ink p-6 brutal-shadow-ink flex flex-col justify-between gap-4 hover:bg-cobalt hover:text-white transition-colors group"
-          >
-            <div>
-              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt group-hover:text-white">LinkedIn</span>
-              <span class="block font-display text-base sm:text-lg break-all mt-1">
-                linkedin.com/in/emmanuel-turallo-8433783a8
-              </span>
+          <div class="bg-white border-2 border-ink p-5 brutal-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt block mb-1">LINKEDIN</span>
+              <a href="https://www.linkedin.com/in/emmanuel-turallo-8433783a8" target="_blank" rel="noopener noreferrer" class="font-mono text-xs sm:text-sm font-bold text-ink hover:text-cobalt break-all">
+                www.linkedin.com/in/emmanuel-turallo-8433783a8
+              </a>
             </div>
-            <span class="font-mono text-xs font-bold uppercase tracking-wider">Open Profile &rarr;</span>
-          </a>
+            <button type="button" data-copy="www.linkedin.com/in/emmanuel-turallo-8433783a8" class="copy-btn px-3.5 py-2 bg-canvas border-2 border-ink font-mono text-[10px] font-bold uppercase tracking-widest hover:bg-cobalt hover:text-white transition-colors shrink-0 cursor-pointer">
+              Copy
+            </button>
+          </div>
 
           <!-- GitHub -->
-          <a
-            href="https://github.com/emmanturallo2008-design"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="bg-white border-2 border-ink p-6 brutal-shadow-ink flex flex-col justify-between gap-4 hover:bg-cobalt hover:text-white transition-colors group"
-          >
-            <div>
-              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt group-hover:text-white">GitHub</span>
-              <span class="block font-display text-base sm:text-lg break-all mt-1">
-                github.com/emmanturallo2008-design
-              </span>
+          <div class="bg-white border-2 border-ink p-5 brutal-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt block mb-1">GITHUB</span>
+              <a href="https://github.com/emmanturallo2008-design" target="_blank" rel="noopener noreferrer" class="font-mono text-xs sm:text-sm font-bold text-ink hover:text-cobalt break-all">
+                https://github.com/emmanturallo2008-design
+              </a>
             </div>
-            <span class="font-mono text-xs font-bold uppercase tracking-wider">View Repositories &rarr;</span>
-          </a>
+            <button type="button" data-copy="https://github.com/emmanturallo2008-design" class="copy-btn px-3.5 py-2 bg-canvas border-2 border-ink font-mono text-[10px] font-bold uppercase tracking-widest hover:bg-cobalt hover:text-white transition-colors shrink-0 cursor-pointer">
+              Copy
+            </button>
+          </div>
 
           <!-- Phone -->
-          <div class="bg-white border-2 border-ink p-6 brutal-shadow-ink flex flex-col justify-between gap-4">
-            <div>
-              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">Phone</span>
-              <a href="tel:+639457350125" class="block font-display text-lg sm:text-xl text-ink hover:text-cobalt mt-1 transition-colors">
+          <div class="bg-white border-2 border-ink p-5 brutal-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt block mb-1">PHONE</span>
+              <a href="tel:+639457350125" class="font-mono text-xs sm:text-sm font-bold text-ink hover:text-cobalt break-all">
                 +639457350125
               </a>
             </div>
-            <div class="flex gap-2">
-              <a href="tel:+639457350125" class="px-4 py-2 bg-ink text-white border-2 border-ink font-mono text-[11px] font-bold uppercase hover:bg-cobalt transition-colors">
-                Call / SMS
-              </a>
-              <button
-                type="button"
-                data-copy="+639457350125"
-                class="copy-btn px-4 py-2 bg-canvas text-ink border-2 border-ink font-mono text-[11px] font-bold uppercase hover:bg-ink hover:text-white transition-colors cursor-pointer"
-              >
-                Copy
-              </button>
-            </div>
+            <button type="button" data-copy="+639457350125" class="copy-btn px-3.5 py-2 bg-canvas border-2 border-ink font-mono text-[10px] font-bold uppercase tracking-widest hover:bg-cobalt hover:text-white transition-colors shrink-0 cursor-pointer">
+              Copy
+            </button>
           </div>
         </div>
-
-        <!-- Minimal Footer -->
-        <footer class="mt-14 pt-6 border-t-2 border-ink flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-ink/80">
-          <p>&copy; 2026 Emmanuel B. Turallo &bull; Applied Mathematics &amp; Visual Design</p>
-          <a href="#top" class="font-bold uppercase tracking-widest hover:text-cobalt transition-colors">
-            Back to Top &uarr;
-          </a>
-        </footer>
       </div>
     </section>
   </main>
 
   <!-- =========================================================
-       MODAL PREVIEW (Math & Code Cards)
+       7. MINIMAL FOOTER
        ========================================================= -->
-  <div id="previewModal" class="hidden fixed inset-0 z-[100] bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-2xl bg-white border-2 border-ink brutal-shadow-cobalt overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="bg-ink text-white px-5 py-4 flex items-center justify-between border-b-2 border-ink shrink-0">
-        <span id="modalEyebrow" class="font-mono text-[11px] font-bold uppercase tracking-widest bg-cobalt px-2 py-0.5">PREVIEW</span>
-        <button id="closeModalBtn" type="button" class="font-mono text-xs font-bold uppercase hover:text-cobalt cursor-pointer">[CLOSE &times;]</button>
+  <footer class="bg-ink text-white py-6 px-5 sm:px-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-widest">
+      <span>&copy; 2026 EMMANUEL B. TURALLO</span>
+      <span class="text-white/50">BS APPLIED MATHEMATICS &bull; CHMSU-TALISAY</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       8. MODALS (Math & Code Previews)
+       ========================================================= -->
+  <!-- Modal 1: Trigonometry Endterm Output -->
+  <div id="modalTrig" class="modal-backdrop hidden fixed inset-0 z-[60] bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-ink border-2 border-ink brutal-shadow-cobalt max-w-lg w-full p-6 relative">
+      <button type="button" data-modal-close class="absolute top-3 right-3 px-2.5 py-1 border-2 border-ink bg-canvas font-mono text-xs font-bold hover:bg-cobalt hover:text-white cursor-pointer">
+        X
+      </button>
+      <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt block mb-1">MATH // TRIGONOMETRY</span>
+      <h3 class="font-display text-xl uppercase text-ink mb-4">Trigonometry Endterm Output</h3>
+
+      <!-- Inline Geometry SVG Diagram -->
+      <div class="border-2 border-ink bg-canvas p-4 mb-4 flex items-center justify-center">
+        <svg viewBox="0 0 280 150" class="w-full max-w-xs h-auto" fill="none" aria-label="Right triangle trigonometry diagram">
+          <polygon points="40,125 230,125 230,30" fill="#1D4ED8" fill-opacity="0.1" stroke="#0D0E12" stroke-width="2.5"/>
+          <rect x="214" y="109" width="16" height="16" stroke="#1D4ED8" stroke-width="2"/>
+          <path d="M72 125 A32 32 0 0 0 68 110" stroke="#1D4ED8" stroke-width="2"/>
+          <text x="78" y="118" fill="#1D4ED8" font-family="'Space Mono', monospace" font-size="11" font-weight="700">&theta;</text>
+          <text x="122" y="142" fill="#0D0E12" font-family="'Space Mono', monospace" font-size="11" font-weight="700">adjacent (a)</text>
+          <text x="236" y="82" fill="#0D0E12" font-family="'Space Mono', monospace" font-size="11" font-weight="700">b</text>
+          <text x="108" y="68" fill="#1D4ED8" font-family="'Space Mono', monospace" font-size="11" font-weight="700">hypotenuse (c)</text>
+        </svg>
       </div>
-      <div id="modalBody" class="p-6 overflow-y-auto text-ink space-y-4"></div>
+
+      <p class="font-mono text-xs leading-relaxed text-slateInk">
+        Right-triangle identities (sin &theta; = b/c, cos &theta; = a/c, tan &theta; = b/a) applied to structured angle and distance computations.
+      </p>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-6 right-6 z-[110] bg-ink text-white border-2 border-cobalt px-4 py-3 font-mono text-xs font-bold uppercase tracking-widest brutal-shadow-cobalt">
-    Copied!
+  <!-- Modal 2: Quantitative & Python Practice -->
+  <div id="modalPython" class="modal-backdrop hidden fixed inset-0 z-[60] bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-ink border-2 border-ink brutal-shadow-cobalt max-w-lg w-full p-6 relative">
+      <button type="button" data-modal-close class="absolute top-3 right-3 px-2.5 py-1 border-2 border-ink bg-canvas font-mono text-xs font-bold hover:bg-cobalt hover:text-white cursor-pointer">
+        X
+      </button>
+      <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt block mb-1">CODE // PYTHON</span>
+      <h3 class="font-display text-xl uppercase text-ink mb-4">Quantitative &amp; Python Practice</h3>
+      <ul class="space-y-2.5 font-mono text-xs text-slateInk list-disc pl-5">
+        <li>Menu-driven CLI scripts with input validation and error handling.</li>
+        <li>Dictionary-backed product catalogs, cart state, and receipt generation.</li>
+        <li>Tax (12% VAT), subtotal, and change calculations formatted to two decimals.</li>
+      </ul>
+    </div>
   </div>
 
+  <!-- =========================================================
+       9. JAVASCRIPT (Nav, Observer, Modals, Copy, CLI Terminal)
+       ========================================================= -->
   <script>
-    // Mobile menu toggle
+    // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
     document.querySelectorAll('.mobile-link').forEach((link) => {
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
-    // Copy buttons (using document.execCommand for iFrame compatibility)
-    const toast = document.getElementById('toast');
+    // Active Section Distinction via IntersectionObserver
+    const activeSectionText = document.getElementById('activeSectionText');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section[id]');
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            const label = entry.target.getAttribute('data-section') || id.toUpperCase();
+            if (activeSectionText) activeSectionText.textContent = label;
+            navLinks.forEach((link) => {
+              link.classList.toggle('is-active', link.getAttribute('data-nav') === id);
+            });
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+    sections.forEach((sec) => sectionObserver.observe(sec));
+
+    // Modal Open / Close
+    document.querySelectorAll('[data-modal-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-modal-open'));
+        if (target) target.classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('[data-modal-close]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.closest('.modal-backdrop').classList.add('hidden');
+      });
+    });
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.add('hidden');
+      });
+    });
+
+    // One-Click Copy using document.execCommand('copy')
     document.querySelectorAll('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const value = btn.dataset.copy;
-        const temp = document.createElement('input');
-        temp.value = value;
+        const text = btn.getAttribute('data-copy');
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
         document.body.appendChild(temp);
         temp.select();
-        document.execCommand('copy');
+        try {
+          document.execCommand('copy');
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.classList.add('bg-cobalt', 'text-white');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('bg-cobalt', 'text-white');
+          }, 1400);
+        } catch (err) {
+          btn.textContent = 'Error';
+        }
         document.body.removeChild(temp);
-
-        toast.textContent = `Copied: ${value}`;
-        toast.classList.remove('hidden');
-        setTimeout(() => toast.classList.add('hidden'), 2000);
       });
     });
 
-    // Modal previews for Math & Code
-    const previewModal = document.getElementById('previewModal');
-    const modalEyebrow = document.getElementById('modalEyebrow');
-    const modalBody = document.getElementById('modalBody');
-
-    const MODAL_CONTENT = {
-      trig: {
-        eyebrow: 'TRIGONOMETRY ENDTERM OUTPUT',
-        html: `
-          <h3 class="font-display text-2xl uppercase">Analytical Modeling Structure</h3>
-          <p class="font-mono text-xs leading-relaxed text-slateInk">
-            Collaborative project connecting trigonometric concepts to real-life scenarios using labeled diagrams, sample problems, and explicit step-by-step solutions.
-          </p>
-          <div class="bg-canvas border-2 border-ink p-4 flex flex-col sm:flex-row items-center gap-4">
-            <svg class="w-44 h-36 shrink-0" viewBox="0 0 180 140" fill="none">
-              <polygon points="25,115 150,115 150,30" stroke="#0D0E12" stroke-width="2.5" fill="#002BFF" fill-opacity="0.1" />
-              <rect x="136" y="101" width="14" height="14" stroke="#002BFF" stroke-width="2" />
-              <path d="M55 115 A 30 30 0 0 0 49 97" stroke="#002BFF" stroke-width="2" />
-              <text x="60" y="108" font-family="Space Mono" font-size="11" fill="#002BFF" font-weight="bold">θ</text>
-              <text x="72" y="132" font-family="Space Mono" font-size="10" fill="#0D0E12">adjacent (b)</text>
-              <text x="155" y="76" font-family="Space Mono" font-size="10" fill="#0D0E12">a</text>
-              <text x="65" y="64" font-family="Space Mono" font-size="10" fill="#002BFF" font-weight="bold">hyp (c)</text>
-            </svg>
-            <div class="font-mono text-xs space-y-2">
-              <p><strong>Law of Sines:</strong> a / sin(A) = b / sin(B) = c / sin(C)</p>
-              <p><strong>Law of Cosines:</strong> c² = a² + b² − 2ab·cos(C)</p>
-              <p><strong>Arc Length:</strong> s = rθ &nbsp;|&nbsp; <strong>Sector Area:</strong> A = ½r²θ</p>
-            </div>
-          </div>
-          <ul class="font-mono text-xs space-y-1.5 border-t border-ink/15 pt-3">
-            <li><span class="text-cobalt font-bold">■</span> Special right triangles (30°-60°-90°, 45°-45°-90°)</li>
-            <li><span class="text-cobalt font-bold">■</span> Oblique triangle modeling &amp; angle of elevation/depression</li>
-            <li><span class="text-cobalt font-bold">■</span> Step-by-step exact solutions paired with diagrams</li>
-          </ul>
-        `,
-      },
-      practice: {
-        eyebrow: 'QUANTITATIVE & PYTHON PRACTICE',
-        html: `
-          <h3 class="font-display text-2xl uppercase">Calculus &amp; Scripting Overview</h3>
-          <p class="font-mono text-xs leading-relaxed text-slateInk">
-            Ongoing coursework and practice focused on building analytical precision in Calculus and practical logic in Python.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
-            <div class="border-2 border-ink bg-canvas p-4">
-              <h4 class="font-bold uppercase text-cobalt mb-2">Calculus</h4>
-              <ul class="space-y-1">
-                <li>• Limits &amp; continuity</li>
-                <li>• Derivatives &amp; differentiation rules</li>
-                <li>• Rates of change &amp; problem solving</li>
-              </ul>
-            </div>
-            <div class="border-2 border-ink bg-canvas p-4">
-              <h4 class="font-bold uppercase text-cobalt mb-2">Python</h4>
-              <ul class="space-y-1">
-                <li>• Input validation &amp; error handling</li>
-                <li>• Dictionaries, loops &amp; formatting</li>
-                <li>• Modular CLI tools</li>
-              </ul>
-            </div>
-          </div>
-        `,
-      },
-    };
-
-    document.querySelectorAll('.open-modal-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const entry = MODAL_CONTENT[btn.dataset.modal];
-        if (!entry) return;
-        modalEyebrow.textContent = entry.eyebrow;
-        modalBody.innerHTML = entry.html;
-        previewModal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-      });
-    });
-
-    function closePreviewModal() {
-      previewModal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-    document.getElementById('closeModalBtn').addEventListener('click', closePreviewModal);
-    previewModal.addEventListener('click', (e) => {
-      if (e.target === previewModal) closePreviewModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !previewModal.classList.contains('hidden')) closePreviewModal();
-    });
-
-    // =========================================================
-    // FULL INTERACTIVE H.A.S.E. IT All CLI TERMINAL
-    // Fixed h-[360px] box, one output/prompt step at a time
-    // =========================================================
+    // Interactive H.A.S.E. IT All Python CLI Checkout Simulator
     const CATALOG = {
-      ARD01: { name: 'Arduino Uno R3 Board', price: 450.0 },
-      ARD02: { name: 'Arduino Nano V3 (Soldered)', price: 220.0 },
-      BAT01: { name: '9V Battery Clip & Holder', price: 45.0 },
-      BRD01: { name: 'Breadboard (830 Tie-Points)', price: 120.0 },
-      BRD02: { name: 'Mini Breadboard (400 Tie-Points)', price: 70.0 },
-      BTN01: { name: 'Tactile Push Button Pack (10 pcs)', price: 30.0 },
-      BUZ01: { name: 'Active Buzzer Module', price: 55.0 },
-      CAP01: { name: 'Ceramic Capacitor Assortment (50 pcs)', price: 75.0 },
-      DHT01: { name: 'DHT11 Temp & Humidity Sensor', price: 85.0 },
-      DRV01: { name: 'L298N Dual H-Bridge Motor Driver', price: 160.0 },
-      INF01: { name: 'IR Obstacle Avoidance Sensor', price: 65.0 },
-      JMP01: { name: 'Jumper Wires M-M (40 pcs)', price: 85.0 },
-      JMP02: { name: 'Jumper Wires M-F (40 pcs)', price: 85.0 },
-      JMP03: { name: 'Jumper Wires F-F (40 pcs)', price: 85.0 },
-      LCD01: { name: '16x2 I2C LCD Display Module', price: 180.0 },
-      LED01: { name: '5mm LED Pack (10 pcs)', price: 25.0 },
-      LED02: { name: 'RGB LED Module', price: 40.0 },
-      MTB01: { name: 'Motherboard', price: 350.0 },
-      MTR01: { name: 'DC Gear Motor (with Wheel)', price: 110.0 },
-      PCB01: { name: 'Prototyping PCB', price: 150.0 },
-      POT01: { name: '10kΩ Potentiometer Knob', price: 35.0 },
-      PWR01: { name: 'MB102 Breadboard Power Supply', price: 90.0 },
-      RES01: { name: 'Resistor Kit (100 pcs)', price: 60.0 },
-      SLD01: { name: 'Rosin Core Solder Wire (50g)', price: 140.0 },
-      SRV01: { name: 'SG90 Micro Servo Motor', price: 135.0 },
-      ULT01: { name: 'HC-SR04 Ultrasonic Sensor', price: 95.0 },
-      USB01: { name: 'USB-A to USB-B Cable', price: 75.0 },
+      ARD01: { name: 'Arduino Uno R3 Board', price: 450.00 },
+      BRD01: { name: 'Breadboard 830-Point', price: 120.00 },
+      JMP01: { name: 'Jumper Wires (40-pc)', price: 65.00 },
+      LED01: { name: 'LED Assortment Pack', price: 55.00 },
+      RES01: { name: 'Resistor Kit (100-pc)', price: 80.00 },
+      SNS01: { name: 'Ultrasonic Sensor HC-SR04', price: 95.00 },
     };
 
-    const VAT_RATE = 0.12;
-    const WIDTH = 46;
     const termOutput = document.getElementById('termOutput');
     const termForm = document.getElementById('termForm');
     const termInput = document.getElementById('termInput');
@@ -1316,19 +1074,63 @@
 
     let step = 0;
     let cart = {};
-    let selectionHistory = [];
     let selectedCode = null;
     let cachedTotals = null;
 
-    const padR = (s, n) => (s.length >= n ? s.slice(0, n) : s + ' '.repeat(n - s.length));
-    const padL = (s, n) => (s.length >= n ? s.slice(0, n) : ' '.repeat(n - s.length) + s);
-    const center = (s, n) => {
-      if (s.length >= n) return s;
-      const left = Math.floor((n - s.length) / 2);
-      return ' '.repeat(left) + s;
-    };
+    function buildCatalogText() {
+      let text = '=== H.A.S.E. IT ALL CATALOG ===\n';
+      text += 'CODE   | ITEM                       | PRICE\n';
+      text += '------------------------------------------------\n';
+      Object.entries(CATALOG).forEach(([code, item]) => {
+        text += `${code.padEnd(6)} | ${item.name.padEnd(26)} | PHP ${item.price.toFixed(2)}\n`;
+      });
+      text += '\nEnter product code (e.g., ARD01):';
+      return text;
+    }
 
-    function setScreen(text, placeholder = 'Type your response here...', disabled = false, shouldFocus = false) {
+    function calculateTotals() {
+      let subtotal = 0;
+      Object.values(cart).forEach((item) => {
+        subtotal += item.item_total;
+      });
+      const vat = subtotal * 0.12;
+      const grand_total = subtotal + vat;
+      return { subtotal, vat, grand_total };
+    }
+
+    function buildCartText(totals) {
+      let text = '=== YOUR CART ===\n';
+      Object.entries(cart).forEach(([code, item]) => {
+        text += `${code} - ${item.name} x${item.quantity} = PHP ${item.item_total.toFixed(2)}\n`;
+      });
+      text += '------------------------------------------------\n';
+      text += `Subtotal   : PHP ${totals.subtotal.toFixed(2)}\n`;
+      text += `VAT (12%)  : PHP ${totals.vat.toFixed(2)}\n`;
+      text += `TOTAL DUE  : PHP ${totals.grand_total.toFixed(2)}\n\n`;
+      text += 'Enter payment amount (PHP):';
+      return text;
+    }
+
+    function buildReceiptText(totals, payment, change) {
+      let text = '================================================\n';
+      text += '            H.A.S.E. IT ALL RECEIPT             \n';
+      text += '================================================\n';
+      Object.entries(cart).forEach(([code, item]) => {
+        text += `${code}  ${item.name} x${item.quantity}\n`;
+        text += `       @ PHP ${item.unit_price.toFixed(2)}  ->  PHP ${item.item_total.toFixed(2)}\n`;
+      });
+      text += '------------------------------------------------\n';
+      text += `Subtotal    : PHP ${totals.subtotal.toFixed(2)}\n`;
+      text += `VAT (12%)   : PHP ${totals.vat.toFixed(2)}\n`;
+      text += `Grand Total : PHP ${totals.grand_total.toFixed(2)}\n`;
+      text += `Cash Paid   : PHP ${payment.toFixed(2)}\n`;
+      text += `Change      : PHP ${change.toFixed(2)}\n`;
+      text += '================================================\n';
+      text += 'Thank you for shopping! (Click Restart to run again.)';
+      return text;
+    }
+
+    function setScreen(text, placeholder = 'Type here...', disabled = false, shouldFocus = false) {
       termOutput.textContent = text;
       termOutput.scrollTop = 0;
       termInput.placeholder = placeholder;
@@ -1339,91 +1141,9 @@
       }
     }
 
-    function buildCatalogText() {
-      const lines = [
-        '='.repeat(WIDTH),
-        center('H.A.S.E. IT ALL', WIDTH),
-        center('Electronics & Robotics Hardware Shop', WIDTH),
-        '='.repeat(WIDTH),
-        center('Check out our products!', WIDTH),
-        '-'.repeat(WIDTH),
-      ];
-      Object.keys(CATALOG).sort().forEach((code) => {
-        const item = CATALOG[code];
-        const price = `PHP ${item.price.toFixed(2)}`;
-        lines.push(`${padR(code, 6)} ${padR(item.name, 26)} ${padL(price, 12)}`);
-      });
-      lines.push('-'.repeat(WIDTH));
-      lines.push('');
-      lines.push('Enter product code:');
-      return lines.join('\n');
-    }
-
-    function calculateTotals() {
-      const subtotal = Object.values(cart).reduce((acc, i) => acc + i.item_total, 0);
-      const vat = subtotal * VAT_RATE;
-      const grand_total = subtotal + vat;
-      return { subtotal, vat, grand_total };
-    }
-
-    function buildCartText(totals) {
-      const lines = [
-        '='.repeat(WIDTH),
-        center('SHOPPING CART', WIDTH),
-        '='.repeat(WIDTH),
-        `${padR('PRODUCT', 23)}${padL('QTY', 3)} ${padL('PRICE', 8)} ${padL('TOTAL', 10)}`,
-        '-'.repeat(WIDTH),
-      ];
-      Object.values(cart).forEach((item) => {
-        lines.push(
-          `${padR(item.name, 23)}${padL(String(item.quantity), 3)} ${padL(item.unit_price.toFixed(2), 8)} ${padL(item.item_total.toFixed(2), 10)}`
-        );
-      });
-      lines.push('-'.repeat(WIDTH));
-      lines.push(`${padR('Subtotal:', 28)}${padL('PHP', 4)} ${padL(totals.subtotal.toFixed(2), 12)}`);
-      lines.push(`${padR('VAT (12%):', 28)}${padL('PHP', 4)} ${padL(totals.vat.toFixed(2), 12)}`);
-      lines.push(`${padR('Total:', 28)}${padL('PHP', 4)} ${padL(totals.grand_total.toFixed(2), 12)}`);
-      lines.push('');
-      lines.push('Enter payment: PHP ');
-      return lines.join('\n');
-    }
-
-    function buildReceiptText(totals, payment, change) {
-      const lines = [
-        '='.repeat(WIDTH),
-        center('H.A.S.E. IT ALL', WIDTH),
-        center('OFFICIAL RECEIPT', WIDTH),
-        '='.repeat(WIDTH),
-      ];
-      Object.values(cart).forEach((item) => {
-        lines.push(
-          `${padR(item.name, 22)}${padL(String(item.quantity), 3)} x ${padL(item.unit_price.toFixed(2), 7)}${padL(item.item_total.toFixed(2), 10)}`
-        );
-      });
-      lines.push('-'.repeat(WIDTH));
-      lines.push(`${padR('Subtotal:', 28)}${padL('PHP', 4)} ${padL(totals.subtotal.toFixed(2), 12)}`);
-      lines.push(`${padR('VAT (12%):', 28)}${padL('PHP', 4)} ${padL(totals.vat.toFixed(2), 12)}`);
-      lines.push(`${padR('Total:', 28)}${padL('PHP', 4)} ${padL(totals.grand_total.toFixed(2), 12)}`);
-      lines.push(`${padR('Cash:', 28)}${padL('PHP', 4)} ${padL(payment.toFixed(2), 12)}`);
-      lines.push(`${padR('Change:', 28)}${padL('PHP', 4)} ${padL(change.toFixed(2), 12)}`);
-      lines.push('='.repeat(WIDTH));
-      lines.push(center('THANK YOU FOR SHOPPING!', WIDTH));
-      lines.push('='.repeat(WIDTH));
-
-      if (selectionHistory.length > 0) {
-        lines.push('');
-        lines.push('Selection Log:');
-        selectionHistory.forEach((entry, idx) => {
-          lines.push(`${idx + 1}. ${entry}`);
-        });
-      }
-      return lines.join('\n');
-    }
-
     function restartTerminal(shouldFocus = false) {
       step = 0;
       cart = {};
-      selectionHistory = [];
       selectedCode = null;
       cachedTotals = null;
       setScreen(
@@ -1438,17 +1158,11 @@
       e.preventDefault();
       const raw = termInput.value.trim();
 
-      // Step 0: YES / NO
       if (step === 0) {
         const decision = raw.toUpperCase();
         if (decision === 'NO') {
           step = 99;
-          setScreen(
-            'Visit H.A.S.E. IT All again soon!\n\n(Click Restart to run again.)',
-            'Session ended',
-            true,
-            false
-          );
+          setScreen('Visit H.A.S.E. IT All again soon!\n\n(Click Restart to run again.)', 'Session ended', true, false);
           return;
         }
         if (decision === 'YES') {
@@ -1456,50 +1170,28 @@
           setScreen(buildCatalogText(), 'e.g., ARD01', false, true);
           return;
         }
-        setScreen(
-          'Please enter YES or NO.\n\nWould you like to shop at H.A.S.E. IT All?\nEnter YES or NO:',
-          'Type YES or NO',
-          false,
-          true
-        );
+        setScreen('Please enter YES or NO.\n\nWould you like to shop at H.A.S.E. IT All?\nEnter YES or NO:', 'Type YES or NO', false, true);
         return;
       }
 
-      // Step 1: Product Code
       if (step === 1) {
         const code = raw.toUpperCase();
         if (CATALOG[code]) {
           selectedCode = code;
           const p = CATALOG[code];
           step = 2;
-          setScreen(
-            `Selected: ${code} — ${p.name}\nUnit Price: PHP ${p.price.toFixed(2)}\n\nEnter quantity:`,
-            'Enter a whole number > 0',
-            false,
-            true
-          );
+          setScreen(`Selected: ${code} — ${p.name}\nUnit Price: PHP ${p.price.toFixed(2)}\n\nEnter quantity:`, 'Whole number > 0', false, true);
           return;
         }
-        setScreen(
-          `Invalid product code "${raw}". Please try again.\n\n${buildCatalogText()}`,
-          'e.g., ARD01',
-          false,
-          true
-        );
+        setScreen(`Invalid code "${raw}".\n\n${buildCatalogText()}`, 'e.g., ARD01', false, true);
         return;
       }
 
-      // Step 2: Quantity
       if (step === 2) {
         const qty = Number(raw);
         if (!Number.isInteger(qty) || qty <= 0) {
           const p = CATALOG[selectedCode];
-          setScreen(
-            `Please enter a whole number greater than 0.\n\nSelected: ${selectedCode} — ${p.name}\nUnit Price: PHP ${p.price.toFixed(2)}\n\nEnter quantity:`,
-            'Enter a whole number > 0',
-            false,
-            true
-          );
+          setScreen(`Enter a whole number greater than 0.\n\nSelected: ${selectedCode} — ${p.name}\nEnter quantity:`, 'Whole number > 0', false, true);
           return;
         }
         const product = CATALOG[selectedCode];
@@ -1514,18 +1206,11 @@
             item_total: product.price * qty,
           };
         }
-        selectionHistory.push(`${selectedCode} - ${product.name} (x${qty})`);
         step = 3;
-        setScreen(
-          `${product.name} x ${qty} added to the cart!\n\n[1] Buy Another Product  [2] Complete Purchase\n\nEnter choice (1 or 2):`,
-          'Enter 1 or 2',
-          false,
-          true
-        );
+        setScreen(`${product.name} x${qty} added!\n\n[1] Buy Another Product  [2] Complete Purchase\nEnter choice (1 or 2):`, 'Enter 1 or 2', false, true);
         return;
       }
 
-      // Step 3: Buy Another or Complete Purchase
       if (step === 3) {
         if (raw === '1') {
           step = 1;
@@ -1538,51 +1223,30 @@
           setScreen(buildCartText(cachedTotals), `Min PHP ${cachedTotals.grand_total.toFixed(2)}`, false, true);
           return;
         }
-        setScreen(
-          'Invalid choice. Please enter 1 or 2.\n\n[1] Buy Another Product  [2] Complete Purchase\n\nEnter choice (1 or 2):',
-          'Enter 1 or 2',
-          false,
-          true
-        );
+        setScreen('Invalid choice. Enter 1 or 2.\n\n[1] Buy Another Product  [2] Complete Purchase', 'Enter 1 or 2', false, true);
         return;
       }
 
-      // Step 4: Payment
       if (step === 4) {
         const payment = parseFloat(raw);
         if (!Number.isFinite(payment) || payment <= 0) {
-          setScreen(
-            `Please enter a valid positive amount.\n\n${buildCartText(cachedTotals)}`,
-            `Min PHP ${cachedTotals.grand_total.toFixed(2)}`,
-            false,
-            true
-          );
+          setScreen(`Enter a valid positive amount.\n\n${buildCartText(cachedTotals)}`, `Min PHP ${cachedTotals.grand_total.toFixed(2)}`, false, true);
           return;
         }
         if (payment < cachedTotals.grand_total) {
           const balance = cachedTotals.grand_total - payment;
-          setScreen(
-            `Insufficient payment. Remaining balance: PHP ${balance.toFixed(2)}.\n\n${buildCartText(cachedTotals)}`,
-            `Min PHP ${cachedTotals.grand_total.toFixed(2)}`,
-            false,
-            true
-          );
+          setScreen(`Insufficient payment. Balance: PHP ${balance.toFixed(2)}.\n\n${buildCartText(cachedTotals)}`, `Min PHP ${cachedTotals.grand_total.toFixed(2)}`, false, true);
           return;
         }
         const change = payment - cachedTotals.grand_total;
         step = 5;
-        setScreen(
-          buildReceiptText(cachedTotals, payment, change),
-          'Session complete — click Restart',
-          true,
-          false
-        );
+        setScreen(buildReceiptText(cachedTotals, payment, change), 'Session complete — click Restart', true, false);
       }
     });
 
     termRestartBtn.addEventListener('click', () => restartTerminal(true));
 
-    // Keep initial load at top unless an explicit hash anchor is present, and avoid auto-focusing the terminal
+    // Prevent auto-scroll / auto-focus on initial load
     if ('scrollRestoration' in history && !window.location.hash) {
       history.scrollRestoration = 'manual';
     }
@@ -1594,4 +1258,4 @@
     });
   </script>
 </body>
-</html></selection-tag>
+</html>
