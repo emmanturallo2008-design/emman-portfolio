@@ -432,10 +432,34 @@
 
             <!-- IbisPaint -->
             <div class="bg-canvas border-2 border-ink px-3.5 py-3 flex items-center gap-3 brutal-card">
-              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="20" height="20" rx="4" fill="#0D0E12"/>
-                <path d="M16.8 5.8a2 2 0 0 1 2.8 2.8L11 17.2l-3.8 1 1-3.8 8.6-8.6Z" fill="#FFFFFF"/>
-                <path d="M7.2 18.2c.9-1.2 1.8-1.4 2.7-.8" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round"/>
+              <svg class="w-7 h-7 shrink-0 border border-ink" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <!-- Deep Blue Background -->
+                <rect width="64" height="64" fill="#0E568A" />
+                <!-- Lowercase 'i' (dot + rounded vertical stem) -->
+                <circle cx="14.5" cy="24.5" r="2.8" fill="#FFFFFF" />
+                <rect x="12.2" y="29.5" width="4.6" height="23.5" rx="2.3" fill="#FFFFFF" />
+                <!-- Lowercase 'p' stem connecting to the color wheel -->
+                <rect x="22" y="27" width="6.2" height="26" rx="3.1" fill="#FFFFFF" />
+                <!-- White Outer Ring of the 'p' Color Wheel -->
+                <circle cx="38.5" cy="27.5" r="16.5" fill="#FFFFFF" />
+                <!-- 12-Segment Rainbow Color Wheel -->
+                <g transform="translate(38.5, 27.5)">
+                  <!-- 12 segments starting from top-right (clockwise) -->
+                  <path d="M 0 0 L 0 -15 A 15 15 0 0 1 7.5 -12.99 Z" fill="#EF4444" stroke="#FFFFFF" stroke-width="1.4" />
+                  <path d="M 0 0 L 7.5 -12.99 A 15 15 0 0 1 12.99 -7.5 Z" fill="#EC4899" stroke="#FFFFFF" stroke-width="1.4" />
+                  <path d="M 0 0 L 12.99 -7.5 A 15 15 0 0 1 15 0 Z" fill="#A855F7" stroke="#FFFFFF" stroke-width="1.4" />
+                  <path d="M 0 0 L 15 0 A 15 15 0 0 1 12.99 7.5 Z" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.4" />
+                  <path d="M 0 0 L 12.99 7.5 A 15 15 0 0 1 7.5 12.99 Z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.4" />
+                  <path d="M 0 0 L 7.5 12.99 A 15 15 0 0 1 0 15 Z" fill="#22D3EE" stroke="#FFFFFF" stroke-width="1.4" />
+                  <path d="M 0 0 L 0 15 A 15 15 0 0 1 -7.5 12.99 Z" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.4" />
+                  <path d="M 0 0 L -7.5 12.99 A 15 15 0 0 1 -12.99 7.5 Z" fill="#65A30D" stroke="#FFFFFF" stroke-width="1.4" />
+                  <path d="M 0 0 L -12.99 7.5 A 15 15 0 0 1 -15 0 Z" fill="#A3E635" stroke="#FFFFFF" stroke-width="1.4" />
+                  <path d="M 0 0 L -15 0 A 15 15 0 0 1 -12.99 -7.5 Z" fill="#FACC15" stroke="#FFFFFF" stroke-width="1.4" />
+                  <path d="M 0 0 L -12.99 -7.5 A 15 15 0 0 1 -7.5 -12.99 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.4" />
+                  <path d="M 0 0 L -7.5 -12.99 A 15 15 0 0 1 0 -15 Z" fill="#F97316" stroke="#FFFFFF" stroke-width="1.4" />
+                </g>
+                <!-- Hollow Center Ring -->
+                <circle cx="38.5" cy="27.5" r="7.5" fill="#0E568A" stroke="#FFFFFF" stroke-width="1.6" />
               </svg>
               <span class="font-mono text-xs font-bold uppercase tracking-wide">IbisPaint</span>
             </div>
