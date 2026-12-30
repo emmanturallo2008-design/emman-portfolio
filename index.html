@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emmanuel B. Turallo — Hybrid Portfolio</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Ultra, Playfair Display, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,700;1,900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Ultra&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cobalt: '#002BFF',
+            canvas: '#F1F3F5',
+            ink: '#0D0E12',
+            slateInk: '#0F172A',
+            bandDark: '#14161D',
+          },
+          fontFamily: {
+            display: ['"Ultra"', 'serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --cobalt: #002BFF;
+      --ink: #0D0E12;
+      --canvas: #F1F3F5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: 'Space Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    /* Subtle dot-matrix halftone grids */
+    .bg-halftone-cobalt {
+      background-image: radial-gradient(var(--cobalt) 1.5px, transparent 1.5px);
+      background-size: 12px 12px;
+    }
+
+    .bg-halftone-ink {
+      background-image: radial-gradient(var(--ink) 1.25px, transparent 1.25px);
+      background-size: 10px 10px;
+    }
+
+    .bg-halftone-white {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.25) 1.25px, transparent 1.25px);
+      background-size: 14px 14px;
+    }
+
+    .bg-grid-dark {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Brutalist hover effects */
+    .brutal-shadow-ink {
+      box-shadow: 6px 6px 0 0 var(--ink);
+    }
+
+    .brutal-shadow-cobalt {
+      box-shadow: 6px 6px 0 0 var(--cobalt);
+    }
+
+    .brutal-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .brutal-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0 0 var(--cobalt);
+    }
+
+    .brutal-card-dark {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .brutal-card-dark:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0 0 var(--ink);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-spin-slow {
+      animation: spinSlow 40s linear infinite;
+    }
+
+    /* Custom scrollbar for fixed-size terminal */
+    .terminal-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .terminal-scroll::-webkit-scrollbar-track {
+      background: #0D0E12;
+    }
+    .terminal-scroll::-webkit-scrollbar-thumb {
+      background: #002BFF;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink antialiased selection:bg-cobalt selection:text-white">
+
+  <!-- =========================================================
+       1. FIXED MINIMAL HEADER
+       ========================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-canvas/95 backdrop-blur-sm border-b-2 border-ink">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Left: Cobalt Starburst SVG + EMMAN. logo -->
+      <a href="#top" class="flex items-center gap-2 group shrink-0">
+        <svg class="w-5 h-5 text-cobalt transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+          <path d="M32 0C33.5 20.5 43.5 30.5 64 32C43.5 33.5 33.5 43.5 32 64C30.5 43.5 20.5 33.5 0 32C20.5 30.5 30.5 20.5 32 0Z" />
+        </svg>
+        <span class="font-display text-lg tracking-wider uppercase text-ink leading-none">
+          EMMAN.
+        </span>
+      </a>
+
+      <!-- Right: Clean Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 font-mono text-xs font-bold tracking-widest uppercase">
+        <a href="#graphic-designs" class="hover:text-cobalt transition-colors py-1 border-b-2 border-transparent hover:border-cobalt">Graphic Designs</a>
+        <a href="#math-code" class="hover:text-cobalt transition-colors py-1 border-b-2 border-transparent hover:border-cobalt">Math &amp; Code</a>
+        <a href="#about" class="hover:text-cobalt transition-colors py-1 border-b-2 border-transparent hover:border-cobalt">About</a>
+        <a href="#contact" class="hover:text-cobalt transition-colors py-1 border-b-2 border-transparent hover:border-cobalt">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 border-2 border-ink bg-white hover:bg-cobalt hover:text-white transition-colors cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t-2 border-ink bg-canvas px-5 py-4 space-y-3 font-mono text-xs font-bold tracking-widest uppercase">
+      <a href="#graphic-designs" class="mobile-link block py-2 border-b border-ink/15 hover:text-cobalt">Graphic Designs</a>
+      <a href="#math-code" class="mobile-link block py-2 border-b border-ink/15 hover:text-cobalt">Math &amp; Code</a>
+      <a href="#about" class="mobile-link block py-2 border-b border-ink/15 hover:text-cobalt">About</a>
+      <a href="#contact" class="mobile-link block py-2 text-cobalt">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="pt-16">
+
+    <!-- =========================================================
+         2. HERO SECTION (Name + Portrait Side-by-Side Above the Fold)
+         ========================================================= -->
+    <section id="hero" class="relative overflow-hidden bg-canvas border-b-2 border-ink min-h-[calc(100vh-72px)] max-h-[820px] flex items-center py-8 sm:py-10">
+      <!-- Left vertical cobalt accent strip -->
+      <div class="hidden sm:block absolute left-0 top-0 bottom-0 w-3 bg-cobalt"></div>
+
+      <!-- Subtle dot-matrix halftone corners -->
+      <div class="pointer-events-none absolute top-0 right-0 w-56 h-56 bg-halftone-cobalt opacity-20"></div>
+      <div class="pointer-events-none absolute bottom-0 left-3 w-48 h-48 bg-halftone-ink opacity-10"></div>
+
+      <!-- Thin orbital SVG wireframe background -->
+      <svg class="pointer-events-none absolute -right-28 top-1/2 -translate-y-1/2 w-[540px] h-[540px] text-cobalt/15" viewBox="0 0 500 500" fill="none">
+        <ellipse cx="250" cy="250" rx="225" ry="82" stroke="currentColor" stroke-width="1.25" transform="rotate(-24 250 250)" />
+        <circle cx="250" cy="250" r="195" stroke="#0D0E12" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="5 5" />
+      </svg>
+
+      <div class="relative z-10 max-w-5xl mx-auto w-full px-4 sm:px-8">
+        <!-- Crisp Brutalist Hero Frame -->
+        <div class="relative bg-white border-2 border-ink brutal-shadow-cobalt p-5 sm:p-8 md:p-10 flex flex-col gap-5 sm:gap-6">
+          <!-- Corner crosshair "+" marks -->
+          <span class="absolute -top-3.5 -left-3.5 font-mono text-sm font-bold text-cobalt leading-none select-none z-20">+</span>
+          <span class="absolute -top-3.5 -right-3.5 font-mono text-sm font-bold text-ink leading-none select-none z-20">+</span>
+          <span class="absolute -bottom-3.5 -left-3.5 font-mono text-sm font-bold text-ink leading-none select-none z-20">+</span>
+          <span class="absolute -bottom-3.5 -right-3.5 font-mono text-sm font-bold text-cobalt leading-none select-none z-20">+</span>
+
+          <!-- Eyebrow Strip -->
+          <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 bg-cobalt inline-block shrink-0"></span>
+            <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-ink shrink-0">
+              PORTFOLIO // A.Y. 2026&ndash;2027
+            </span>
+            <span class="h-[2px] bg-ink flex-1"></span>
+          </div>
+
+          <!-- TOP ROW: Name on the Left + Compact Portrait Directly Beside It on ALL Screens -->
+          <div class="flex flex-row items-center justify-between gap-4 sm:gap-8">
+            <!-- Left: Main Display Name -->
+            <div class="min-w-0 flex-1">
+              <h1 class="font-display text-[clamp(1.75rem,6.2vw,4.85rem)] leading-[0.94] uppercase tracking-tight text-ink">
+                EMMANUEL<br />
+                <span class="text-cobalt drop-shadow-[4px_4px_0_#0D0E12] sm:drop-shadow-[5px_5px_0_#0D0E12]">TURALLO</span>
+              </h1>
+            </div>
+
+            <!-- Right: Compact Square/Portrait Profile Image Frame -->
+            <div class="relative shrink-0">
+              <!-- Small Cobalt Starburst Accent -->
+              <svg class="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 w-7 h-7 sm:w-9 sm:h-9 text-cobalt z-20 animate-spin-slow" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                <path d="M32 0C33.8 20 44 30.2 64 32C44 33.8 33.8 44 32 64C30.2 44 20 33.8 0 32C20 30.2 30.2 20 32 0Z" />
+              </svg>
+
+              <!-- Cobalt Halftone Framed Portrait Box -->
+              <div class="w-28 h-28 sm:w-40 sm:h-40 md:w-48 md:h-48 border-2 border-ink bg-canvas bg-halftone-cobalt/20 p-1.5 sm:p-2 shadow-[5px_5px_0_#0D0E12] flex flex-col">
+                <!--
+                  DROP YOUR PROFILE IMAGE HERE:
+                  Replace the placeholder <div> below with:
+                  <img src="your-photo.jpg" alt="Emmanuel B. Turallo" class="w-full h-full object-cover border border-ink" />
+                -->
+                <div class="w-full h-full border-2 border-dashed border-ink/40 bg-white/85 flex flex-col items-center justify-center text-center p-2">
+                  <span class="font-display text-2xl sm:text-4xl md:text-5xl text-cobalt leading-none drop-shadow-[3px_3px_0_#0D0E12]">
+                    EBT
+                  </span>
+                  <span class="mt-1.5 sm:mt-2 px-1.5 sm:px-2 py-0.5 bg-ink text-white font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-wider">
+                    Drop Photo
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Value Line -->
+          <p class="font-serif italic text-base sm:text-xl md:text-2xl text-slateInk leading-snug max-w-2xl border-t-2 border-ink/15 pt-4">
+            Applied Mathematics student pairing structured logic with sharp visual design.
+          </p>
+
+          <!-- Compact 2x2 Social Proof Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+            <div class="bg-canvas border-2 border-ink px-3 py-2.5 flex items-center gap-2">
+              <span class="w-2 h-2 bg-cobalt shrink-0"></span>
+              <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-ink leading-tight">
+                1st-Year Applied Math @ CHMSU
+              </span>
+            </div>
+            <div class="bg-canvas border-2 border-ink px-3 py-2.5 flex items-center gap-2">
+              <span class="w-2 h-2 bg-ink shrink-0"></span>
+              <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-ink leading-tight">
+                PIO &bull; CHMSU-AMS (A.Y. 2026&ndash;2027)
+              </span>
+            </div>
+            <div class="bg-canvas border-2 border-ink px-3 py-2.5 flex items-center gap-2">
+              <span class="w-2 h-2 bg-cobalt shrink-0"></span>
+              <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-ink leading-tight">
+                30th PSQ Competitor
+              </span>
+            </div>
+            <div class="bg-ink text-white border-2 border-ink px-3 py-2.5 flex items-center gap-2">
+              <span class="w-2 h-2 bg-cobalt shrink-0"></span>
+              <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wide leading-tight">
+                STEM With Honors
+              </span>
+            </div>
+          </div>
+
+          <!-- Bottom Action Row -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <a
+              href="#graphic-designs"
+              class="inline-flex items-center gap-2 px-5 sm:px-6 py-3 bg-cobalt text-white border-2 border-ink font-mono text-xs font-bold uppercase tracking-widest hover:bg-ink transition-colors brutal-shadow-ink"
+            >
+              <span>VIEW WORK &darr;</span>
+            </a>
+            <span class="inline-flex items-center gap-2 px-3.5 py-2 bg-canvas border-2 border-ink font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-ink">
+              <span class="w-2 h-2 bg-cobalt rounded-full animate-pulse"></span>
+              AVAILABLE FOR COLLAB &bull; 2026
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. SECTION 01 // GRAPHIC DESIGNS (#graphic-designs)
+         ========================================================= -->
+    <section id="graphic-designs" class="relative bg-canvas text-ink overflow-hidden border-b-2 border-ink py-20 sm:py-24">
+      <!-- Oversized faint cobalt background accent text "VISUALS" -->
+      <div class="pointer-events-none select-none absolute top-2 left-1/2 -translate-x-1/2 w-full text-center overflow-hidden">
+        <span class="font-serif italic font-black text-[clamp(4.5rem,18vw,14rem)] leading-none text-cobalt/10 tracking-tight whitespace-nowrap">
+          VISUALS
+        </span>
+      </div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-10">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-ink pb-5 mb-14">
+          <div>
+            <span class="font-mono text-xs font-bold tracking-[0.22em] text-cobalt uppercase block mb-2">
+              01 // PORTFOLIO
+            </span>
+            <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-ink leading-none">
+              GRAPHIC DESIGNS
+            </h2>
+          </div>
+          <p class="font-mono text-xs text-slateInk max-w-sm">
+            Replace any blank slot below with your real artwork or publication exports.
+          </p>
+        </div>
+
+        <!-- Category 1: CHMSU-AMS Publications -->
+        <div class="mb-16">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
+            <h3 class="font-display text-xl sm:text-2xl uppercase tracking-wide text-ink flex items-center gap-2">
+              <span class="w-3 h-3 bg-cobalt inline-block"></span>
+              CHMSU-AMS Publications
+            </h3>
+            <span class="font-mono text-xs text-ink/70">Public Information Officer (PIO) work for CHMSU-AMS for A.Y. 2026&ndash;2027.</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between bg-halftone-cobalt/10 brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 01</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 02</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 03</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 04</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 05</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 06</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2: Logos & Identity Concepts -->
+        <div class="mb-16">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
+            <h3 class="font-display text-xl sm:text-2xl uppercase tracking-wide text-ink flex items-center gap-2">
+              <span class="w-3 h-3 bg-ink inline-block"></span>
+              Logos &amp; Identity Concepts
+            </h3>
+            <span class="font-mono text-xs text-ink/70">Including the Grade 12 Science High School film production studio logo and AXIOMS team logo.</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 01</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 02</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 03</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 04</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 05</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 06</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 3: Digital & Traditional Art -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
+            <h3 class="font-display text-xl sm:text-2xl uppercase tracking-wide text-ink flex items-center gap-2">
+              <span class="w-3 h-3 bg-cobalt inline-block"></span>
+              Digital &amp; Traditional Art
+            </h3>
+            <span class="font-mono text-xs text-ink/70">Digital illustrations alongside oil and acrylic pieces.</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 01</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 02</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 03</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 04</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 05</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+            <div class="aspect-square bg-white border-2 border-dashed border-ink p-3 flex flex-col justify-between brutal-card">
+              <span class="font-mono text-[10px] font-bold uppercase text-cobalt">Slot 06</span>
+              <span class="font-mono text-[10px] text-ink/50 text-center">[Drop Image]</span>
+              <span class="font-mono text-[10px] text-ink/40 text-right">+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SECTION 02 // MATH & CODE (#math-code, Cobalt #002BFF)
+         ========================================================= -->
+    <section id="math-code" class="relative bg-cobalt text-white overflow-hidden border-b-2 border-ink py-20 sm:py-24">
+      <!-- Cascading Outlined Starburst SVGs -->
+      <svg class="hidden md:block pointer-events-none absolute -right-12 top-12 w-72 h-72 text-white/25" viewBox="0 0 180 120" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M40 10 L50 45 L85 35 L58 60 L75 95 L42 75 L15 100 L25 65 L0 45 L32 45 Z" />
+        <path transform="translate(26, 0)" d="M40 10 L50 45 L85 35 L58 60 L75 95 L42 75 L15 100 L25 65 L0 45 L32 45 Z" />
+        <path transform="translate(52, 0)" d="M40 10 L50 45 L85 35 L58 60 L75 95 L42 75 L15 100 L25 65 L0 45 L32 45 Z" />
+      </svg>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-10">
+        <!-- Section Title -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-white/35 pb-5 mb-12">
+          <div>
+            <span class="inline-block font-mono text-xs font-bold tracking-[0.22em] text-ink bg-white px-2.5 py-1 mb-3">
+              02 // QUANTITATIVE &amp; CODE
+            </span>
+            <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide leading-none text-white drop-shadow-[5px_5px_0_#0D0E12]">
+              MATH &amp; CODE
+            </h2>
+          </div>
+          <p class="font-mono text-xs text-white/90 max-w-sm">
+            Preview modeling structures or run the full interactive Python CLI checkout below.
+          </p>
+        </div>
+
+        <!-- 3 Work Preview Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <!-- Card 1: Trigonometry Endterm Output -->
+          <div class="bg-white text-ink border-2 border-ink brutal-shadow-ink p-6 flex flex-col justify-between brutal-card-dark">
+            <div>
+              <span class="inline-block px-2 py-0.5 bg-ink text-white font-mono text-[10px] font-bold uppercase mb-3">
+                Applied Math
+              </span>
+              <h3 class="font-display text-xl uppercase leading-tight mb-2">
+                Trigonometry Endterm Output
+              </h3>
+              <p class="font-mono text-xs text-slateInk leading-relaxed">
+                Real-life modeling with Law of Sines, Law of Cosines, special right triangles, arc length &amp; sector area.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-modal="trig"
+              class="open-modal-btn mt-5 w-full py-2.5 bg-cobalt text-white border-2 border-ink font-mono text-xs font-bold uppercase tracking-wider hover:bg-ink transition-colors cursor-pointer"
+            >
+              Preview Work &rarr;
+            </button>
+          </div>
+
+          <!-- Card 2: H.A.S.E. IT All CLI Checkout -->
+          <div class="bg-ink text-white border-2 border-white brutal-shadow-ink p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2 py-0.5 bg-cobalt text-white font-mono text-[10px] font-bold uppercase mb-3">
+                Python CLI
+              </span>
+              <h3 class="font-display text-xl uppercase leading-tight mb-2">
+                H.A.S.E. IT All CLI Checkout
+              </h3>
+              <p class="font-mono text-xs text-white/80 leading-relaxed">
+                Interactive 27-item hardware store checkout with input validation, 12% VAT, change computation &amp; receipt log.
+              </p>
+            </div>
+            <a
+              href="#hase-terminal"
+              class="mt-5 w-full py-2.5 bg-white text-ink border-2 border-white font-mono text-xs font-bold uppercase tracking-wider text-center hover:bg-cobalt hover:text-white transition-colors block"
+            >
+              Run Terminal Below &darr;
+            </a>
+          </div>
+
+          <!-- Card 3: Quantitative & Python Practice -->
+          <div class="bg-white text-ink border-2 border-ink brutal-shadow-ink p-6 flex flex-col justify-between brutal-card-dark">
+            <div>
+              <span class="inline-block px-2 py-0.5 bg-cobalt text-white font-mono text-[10px] font-bold uppercase mb-3">
+                Calculus &amp; Code
+              </span>
+              <h3 class="font-display text-xl uppercase leading-tight mb-2">
+                Quantitative &amp; Python Practice
+              </h3>
+              <p class="font-mono text-xs text-slateInk leading-relaxed">
+                Ongoing coursework and exercises across limits, derivatives, and practical Python scripting.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-modal="practice"
+              class="open-modal-btn mt-5 w-full py-2.5 bg-cobalt text-white border-2 border-ink font-mono text-xs font-bold uppercase tracking-wider hover:bg-ink transition-colors cursor-pointer"
+            >
+              Preview Overview &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- FIXED-SIZE INTERACTIVE PYTHON TERMINAL (h-[360px], never grows) -->
+        <div id="hase-terminal" class="bg-ink border-2 border-white brutal-shadow-ink overflow-hidden flex flex-col">
+          <!-- Terminal Header Bar -->
+          <div class="flex items-center justify-between gap-3 px-4 py-3 bg-bandDark border-b-2 border-white/20 shrink-0">
+            <div class="flex items-center gap-2 font-mono text-xs text-white truncate">
+              <span class="w-2.5 h-2.5 bg-cobalt inline-block shrink-0"></span>
+              <span class="font-bold truncate">FC1_Endterm_HASE_IT_All.py</span>
+            </div>
+            <button
+              id="termRestartBtn"
+              type="button"
+              class="px-3 py-1 bg-cobalt text-white font-mono text-[11px] font-bold uppercase border border-white/40 hover:bg-white hover:text-ink transition-colors cursor-pointer shrink-0"
+            >
+              Restart
+            </button>
+          </div>
+
+          <!-- Fixed-Height Output Window (h-[360px], strictly scrollable, one step at a time) -->
+          <div id="termOutput" class="h-[360px] overflow-y-auto terminal-scroll p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-relaxed text-canvas whitespace-pre-wrap bg-ink"></div>
+
+          <!-- Bottom Input Bar -->
+          <form id="termForm" class="flex items-center gap-2 p-3 bg-bandDark border-t-2 border-white/20 shrink-0">
+            <span class="font-mono text-xs font-bold text-cobalt pl-1 shrink-0">&gt;</span>
+            <input
+              id="termInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Type your response here..."
+              class="flex-1 bg-ink text-white border-2 border-white/25 focus:border-cobalt focus:outline-none px-3 py-2 font-mono text-xs"
+            />
+            <button
+              id="termSubmitBtn"
+              type="submit"
+              class="px-4 py-2 bg-cobalt text-white border-2 border-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-white hover:text-ink transition-colors cursor-pointer shrink-0"
+            >
+              Submit
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SECTION 03 // ABOUT ME (#about, Charcoal #0D0E12)
+         ========================================================= -->
+    <section id="about" class="relative bg-ink bg-grid-dark text-white border-b-2 border-ink py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-14">
+          <div class="lg:col-span-5">
+            <span class="inline-block font-mono text-xs font-bold tracking-[0.22em] text-ink bg-white px-2.5 py-1 mb-4">
+              03 // PROFILE
+            </span>
+            <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide leading-none mb-5">
+              ABOUT <span class="font-serif italic text-cobalt lowercase font-bold">me</span>
+            </h2>
+            <p class="font-serif text-lg sm:text-xl leading-relaxed text-canvas/90">
+              First-year BS Applied Mathematics student at CHMSU-Talisay and Public Information Officer (PIO) for CHMSU-AMS (A.Y. 2026&ndash;2027). Focused on analytical modeling, statistics, calculus, Python, and visual communication through structured modeling, logical coding, and clear visual hierarchy.
+            </p>
+          </div>
+
+          <!-- 3 Compact Approach Cards -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="border-2 border-white/80 bg-bandDark p-5">
+              <span class="font-mono text-[10px] font-bold text-cobalt tracking-widest">03.A</span>
+              <h3 class="font-display text-lg uppercase mt-2 mb-2 text-white">Structured Modeling</h3>
+              <p class="font-mono text-xs text-white/75 leading-relaxed">
+                Real scenarios mapped into clear equations, diagrams, and exact steps.
+              </p>
+            </div>
+            <div class="border-2 border-white/80 bg-bandDark p-5">
+              <span class="font-mono text-[10px] font-bold text-cobalt tracking-widest">03.B</span>
+              <h3 class="font-display text-lg uppercase mt-2 mb-2 text-white">Logical Coding</h3>
+              <p class="font-mono text-xs text-white/75 leading-relaxed">
+                Practical Python scripts with clean validation and readable output.
+              </p>
+            </div>
+            <div class="border-2 border-white bg-cobalt p-5">
+              <span class="font-mono text-[10px] font-bold text-white tracking-widest">03.C</span>
+              <h3 class="font-display text-lg uppercase mt-2 mb-2 text-white">Clear Visual Hierarchy</h3>
+              <p class="font-mono text-xs text-white/95 leading-relaxed">
+                Bold typography, contrast, and balanced layouts built to scan fast.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOLS I USE Row with Inline SVG Icons -->
+        <div class="border-t-2 border-white/20 pt-10">
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cobalt block mb-5">
+            Tools I Use
+          </span>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+            <!-- Python -->
+            <div class="border-2 border-white/30 bg-bandDark hover:border-cobalt p-4 flex flex-col items-center gap-2 transition-colors">
+              <svg class="w-8 h-8 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3c-2.5 0-4 1-4 3v2h4v1H6c-2 0-3 1.5-3 4s1 4 3 4h2v-2c0-2 1.5-3 3.5-3h4.5c1.5 0 2-1 2-2.5V6c0-2-1.5-3-4-3h-2z" />
+                <circle cx="10" cy="6" r="0.8" fill="currentColor" />
+                <path d="M12 21c2.5 0 4-1 4-3v-2h-4v-1h6c2 0 3-1.5 3-4s-1-4-3-4h-2v2c0 2-1.5 3-3.5 3H8c-1.5 0-2 1-2 2.5V18c0 2 1.5 3 4 3h2z" />
+              </svg>
+              <span class="font-mono text-[11px] font-bold uppercase text-white">Python</span>
+            </div>
+
+            <!-- Canva -->
+            <div class="border-2 border-white/30 bg-bandDark hover:border-cobalt p-4 flex flex-col items-center gap-2 transition-colors">
+              <svg class="w-8 h-8 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M15.5 9.2c-.8-1-2-1.5-3.3-1.5-2.5 0-4.2 1.9-4.2 4.3s1.7 4.3 4.2 4.3c1.3 0 2.5-.5 3.3-1.5" stroke-linecap="round" />
+              </svg>
+              <span class="font-mono text-[11px] font-bold uppercase text-white">Canva</span>
+            </div>
+
+            <!-- IbisPaint -->
+            <div class="border-2 border-white/30 bg-bandDark hover:border-cobalt p-4 flex flex-col items-center gap-2 transition-colors">
+              <svg class="w-8 h-8 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 20l4.5-1.2L19 8.3 15.7 5 5.2 15.5 4 20z" stroke-linejoin="round" />
+                <path d="M13.5 7.2l3.3 3.3" />
+              </svg>
+              <span class="font-mono text-[11px] font-bold uppercase text-white">IbisPaint</span>
+            </div>
+
+            <!-- CapCut -->
+            <div class="border-2 border-white/30 bg-bandDark hover:border-cobalt p-4 flex flex-col items-center gap-2 transition-colors">
+              <svg class="w-8 h-8 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 7l16 10M20 7L4 17" stroke-linecap="round" />
+                <rect x="3" y="4" width="18" height="16" rx="2" stroke-opacity="0.4" />
+              </svg>
+              <span class="font-mono text-[11px] font-bold uppercase text-white">CapCut</span>
+            </div>
+
+            <!-- VS Code -->
+            <div class="border-2 border-white/30 bg-bandDark hover:border-cobalt p-4 flex flex-col items-center gap-2 transition-colors">
+              <svg class="w-8 h-8 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 3l4 2v14l-4 2-9-9 9-9z" stroke-linejoin="round" />
+                <path d="M8 12L3 8l2-2 3 3m0 6l-3 3-2-2 5-4" stroke-linejoin="round" />
+              </svg>
+              <span class="font-mono text-[11px] font-bold uppercase text-white">VS Code</span>
+            </div>
+
+            <!-- Notion -->
+            <div class="border-2 border-white/30 bg-bandDark hover:border-cobalt p-4 flex flex-col items-center gap-2 transition-colors">
+              <svg class="w-8 h-8 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <path d="M9 16V8l6 8V8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="font-mono text-[11px] font-bold uppercase text-white">Notion</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. SECTION 04 // CONTACT & LINKS (#contact, Main CTA)
+         ========================================================= -->
+    <section id="contact" class="relative bg-canvas text-ink py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-10">
+        <!-- Main Conversion Heading -->
+        <div class="mb-12">
+          <span class="font-mono text-xs font-bold tracking-[0.22em] text-cobalt uppercase block mb-2">
+            04 // CONTACT &amp; LINKS
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl md:text-6xl uppercase tracking-wide text-ink leading-none">
+            READY TO <span class="text-cobalt">COLLABORATE?</span>
+          </h2>
+        </div>
+
+        <!-- 4 Brutalist Contact Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Email -->
+          <div class="bg-white border-2 border-ink p-6 brutal-shadow-ink flex flex-col justify-between gap-4">
+            <div>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">Email</span>
+              <a href="mailto:emmanturallo2008@gmail.com" class="block font-display text-lg sm:text-xl text-ink hover:text-cobalt break-all mt-1 transition-colors">
+                emmanturallo2008@gmail.com
+              </a>
+            </div>
+            <div class="flex gap-2">
+              <a href="mailto:emmanturallo2008@gmail.com" class="px-4 py-2 bg-cobalt text-white border-2 border-ink font-mono text-[11px] font-bold uppercase hover:bg-ink transition-colors">
+                Send Email
+              </a>
+              <button
+                type="button"
+                data-copy="emmanturallo2008@gmail.com"
+                class="copy-btn px-4 py-2 bg-canvas text-ink border-2 border-ink font-mono text-[11px] font-bold uppercase hover:bg-ink hover:text-white transition-colors cursor-pointer"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- LinkedIn -->
+          <a
+            href="https://www.linkedin.com/in/emmanuel-turallo-8433783a8"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-white border-2 border-ink p-6 brutal-shadow-ink flex flex-col justify-between gap-4 hover:bg-cobalt hover:text-white transition-colors group"
+          >
+            <div>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt group-hover:text-white">LinkedIn</span>
+              <span class="block font-display text-base sm:text-lg break-all mt-1">
+                linkedin.com/in/emmanuel-turallo-8433783a8
+              </span>
+            </div>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider">Open Profile &rarr;</span>
+          </a>
+
+          <!-- GitHub -->
+          <a
+            href="https://github.com/emmanturallo2008-design"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-white border-2 border-ink p-6 brutal-shadow-ink flex flex-col justify-between gap-4 hover:bg-cobalt hover:text-white transition-colors group"
+          >
+            <div>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt group-hover:text-white">GitHub</span>
+              <span class="block font-display text-base sm:text-lg break-all mt-1">
+                github.com/emmanturallo2008-design
+              </span>
+            </div>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider">View Repositories &rarr;</span>
+          </a>
+
+          <!-- Phone -->
+          <div class="bg-white border-2 border-ink p-6 brutal-shadow-ink flex flex-col justify-between gap-4">
+            <div>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">Phone</span>
+              <a href="tel:+639457350125" class="block font-display text-lg sm:text-xl text-ink hover:text-cobalt mt-1 transition-colors">
+                +639457350125
+              </a>
+            </div>
+            <div class="flex gap-2">
+              <a href="tel:+639457350125" class="px-4 py-2 bg-ink text-white border-2 border-ink font-mono text-[11px] font-bold uppercase hover:bg-cobalt transition-colors">
+                Call / SMS
+              </a>
+              <button
+                type="button"
+                data-copy="+639457350125"
+                class="copy-btn px-4 py-2 bg-canvas text-ink border-2 border-ink font-mono text-[11px] font-bold uppercase hover:bg-ink hover:text-white transition-colors cursor-pointer"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal Footer -->
+        <footer class="mt-14 pt-6 border-t-2 border-ink flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-ink/80">
+          <p>&copy; 2026 Emmanuel B. Turallo &bull; Applied Mathematics &amp; Visual Design</p>
+          <a href="#top" class="font-bold uppercase tracking-widest hover:text-cobalt transition-colors">
+            Back to Top &uarr;
+          </a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODAL PREVIEW (Math & Code Cards)
+       ========================================================= -->
+  <div id="previewModal" class="hidden fixed inset-0 z-[100] bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-white border-2 border-ink brutal-shadow-cobalt overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-ink text-white px-5 py-4 flex items-center justify-between border-b-2 border-ink shrink-0">
+        <span id="modalEyebrow" class="font-mono text-[11px] font-bold uppercase tracking-widest bg-cobalt px-2 py-0.5">PREVIEW</span>
+        <button id="closeModalBtn" type="button" class="font-mono text-xs font-bold uppercase hover:text-cobalt cursor-pointer">[CLOSE &times;]</button>
+      </div>
+      <div id="modalBody" class="p-6 overflow-y-auto text-ink space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-[110] bg-ink text-white border-2 border-cobalt px-4 py-3 font-mono text-xs font-bold uppercase tracking-widest brutal-shadow-cobalt">
+    Copied!
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Copy buttons (using document.execCommand for iFrame compatibility)
+    const toast = document.getElementById('toast');
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const value = btn.dataset.copy;
+        const temp = document.createElement('input');
+        temp.value = value;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+
+        toast.textContent = `Copied: ${value}`;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2000);
+      });
+    });
+
+    // Modal previews for Math & Code
+    const previewModal = document.getElementById('previewModal');
+    const modalEyebrow = document.getElementById('modalEyebrow');
+    const modalBody = document.getElementById('modalBody');
+
+    const MODAL_CONTENT = {
+      trig: {
+        eyebrow: 'TRIGONOMETRY ENDTERM OUTPUT',
+        html: `
+          <h3 class="font-display text-2xl uppercase">Analytical Modeling Structure</h3>
+          <p class="font-mono text-xs leading-relaxed text-slateInk">
+            Collaborative project connecting trigonometric concepts to real-life scenarios using labeled diagrams, sample problems, and explicit step-by-step solutions.
+          </p>
+          <div class="bg-canvas border-2 border-ink p-4 flex flex-col sm:flex-row items-center gap-4">
+            <svg class="w-44 h-36 shrink-0" viewBox="0 0 180 140" fill="none">
+              <polygon points="25,115 150,115 150,30" stroke="#0D0E12" stroke-width="2.5" fill="#002BFF" fill-opacity="0.1" />
+              <rect x="136" y="101" width="14" height="14" stroke="#002BFF" stroke-width="2" />
+              <path d="M55 115 A 30 30 0 0 0 49 97" stroke="#002BFF" stroke-width="2" />
+              <text x="60" y="108" font-family="Space Mono" font-size="11" fill="#002BFF" font-weight="bold">θ</text>
+              <text x="72" y="132" font-family="Space Mono" font-size="10" fill="#0D0E12">adjacent (b)</text>
+              <text x="155" y="76" font-family="Space Mono" font-size="10" fill="#0D0E12">a</text>
+              <text x="65" y="64" font-family="Space Mono" font-size="10" fill="#002BFF" font-weight="bold">hyp (c)</text>
+            </svg>
+            <div class="font-mono text-xs space-y-2">
+              <p><strong>Law of Sines:</strong> a / sin(A) = b / sin(B) = c / sin(C)</p>
+              <p><strong>Law of Cosines:</strong> c² = a² + b² − 2ab·cos(C)</p>
+              <p><strong>Arc Length:</strong> s = rθ &nbsp;|&nbsp; <strong>Sector Area:</strong> A = ½r²θ</p>
+            </div>
+          </div>
+          <ul class="font-mono text-xs space-y-1.5 border-t border-ink/15 pt-3">
+            <li><span class="text-cobalt font-bold">■</span> Special right triangles (30°-60°-90°, 45°-45°-90°)</li>
+            <li><span class="text-cobalt font-bold">■</span> Oblique triangle modeling &amp; angle of elevation/depression</li>
+            <li><span class="text-cobalt font-bold">■</span> Step-by-step exact solutions paired with diagrams</li>
+          </ul>
+        `,
+      },
+      practice: {
+        eyebrow: 'QUANTITATIVE & PYTHON PRACTICE',
+        html: `
+          <h3 class="font-display text-2xl uppercase">Calculus &amp; Scripting Overview</h3>
+          <p class="font-mono text-xs leading-relaxed text-slateInk">
+            Ongoing coursework and practice focused on building analytical precision in Calculus and practical logic in Python.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+            <div class="border-2 border-ink bg-canvas p-4">
+              <h4 class="font-bold uppercase text-cobalt mb-2">Calculus</h4>
+              <ul class="space-y-1">
+                <li>• Limits &amp; continuity</li>
+                <li>• Derivatives &amp; differentiation rules</li>
+                <li>• Rates of change &amp; problem solving</li>
+              </ul>
+            </div>
+            <div class="border-2 border-ink bg-canvas p-4">
+              <h4 class="font-bold uppercase text-cobalt mb-2">Python</h4>
+              <ul class="space-y-1">
+                <li>• Input validation &amp; error handling</li>
+                <li>• Dictionaries, loops &amp; formatting</li>
+                <li>• Modular CLI tools</li>
+              </ul>
+            </div>
+          </div>
+        `,
+      },
+    };
+
+    document.querySelectorAll('.open-modal-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const entry = MODAL_CONTENT[btn.dataset.modal];
+        if (!entry) return;
+        modalEyebrow.textContent = entry.eyebrow;
+        modalBody.innerHTML = entry.html;
+        previewModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closePreviewModal() {
+      previewModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('closeModalBtn').addEventListener('click', closePreviewModal);
+    previewModal.addEventListener('click', (e) => {
+      if (e.target === previewModal) closePreviewModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !previewModal.classList.contains('hidden')) closePreviewModal();
+    });
+
+    // =========================================================
+    // FULL INTERACTIVE H.A.S.E. IT All CLI TERMINAL
+    // Fixed h-[360px] box, one output/prompt step at a time
+    // =========================================================
+    const CATALOG = {
+      ARD01: { name: 'Arduino Uno R3 Board', price: 450.0 },
+      ARD02: { name: 'Arduino Nano V3 (Soldered)', price: 220.0 },
+      BAT01: { name: '9V Battery Clip & Holder', price: 45.0 },
+      BRD01: { name: 'Breadboard (830 Tie-Points)', price: 120.0 },
+      BRD02: { name: 'Mini Breadboard (400 Tie-Points)', price: 70.0 },
+      BTN01: { name: 'Tactile Push Button Pack (10 pcs)', price: 30.0 },
+      BUZ01: { name: 'Active Buzzer Module', price: 55.0 },
+      CAP01: { name: 'Ceramic Capacitor Assortment (50 pcs)', price: 75.0 },
+      DHT01: { name: 'DHT11 Temp & Humidity Sensor', price: 85.0 },
+      DRV01: { name: 'L298N Dual H-Bridge Motor Driver', price: 160.0 },
+      INF01: { name: 'IR Obstacle Avoidance Sensor', price: 65.0 },
+      JMP01: { name: 'Jumper Wires M-M (40 pcs)', price: 85.0 },
+      JMP02: { name: 'Jumper Wires M-F (40 pcs)', price: 85.0 },
+      JMP03: { name: 'Jumper Wires F-F (40 pcs)', price: 85.0 },
+      LCD01: { name: '16x2 I2C LCD Display Module', price: 180.0 },
+      LED01: { name: '5mm LED Pack (10 pcs)', price: 25.0 },
+      LED02: { name: 'RGB LED Module', price: 40.0 },
+      MTB01: { name: 'Motherboard', price: 350.0 },
+      MTR01: { name: 'DC Gear Motor (with Wheel)', price: 110.0 },
+      PCB01: { name: 'Prototyping PCB', price: 150.0 },
+      POT01: { name: '10kΩ Potentiometer Knob', price: 35.0 },
+      PWR01: { name: 'MB102 Breadboard Power Supply', price: 90.0 },
+      RES01: { name: 'Resistor Kit (100 pcs)', price: 60.0 },
+      SLD01: { name: 'Rosin Core Solder Wire (50g)', price: 140.0 },
+      SRV01: { name: 'SG90 Micro Servo Motor', price: 135.0 },
+      ULT01: { name: 'HC-SR04 Ultrasonic Sensor', price: 95.0 },
+      USB01: { name: 'USB-A to USB-B Cable', price: 75.0 },
+    };
+
+    const VAT_RATE = 0.12;
+    const WIDTH = 46;
+    const termOutput = document.getElementById('termOutput');
+    const termForm = document.getElementById('termForm');
+    const termInput = document.getElementById('termInput');
+    const termRestartBtn = document.getElementById('termRestartBtn');
+
+    let step = 0;
+    let cart = {};
+    let selectionHistory = [];
+    let selectedCode = null;
+    let cachedTotals = null;
+
+    const padR = (s, n) => (s.length >= n ? s.slice(0, n) : s + ' '.repeat(n - s.length));
+    const padL = (s, n) => (s.length >= n ? s.slice(0, n) : ' '.repeat(n - s.length) + s);
+    const center = (s, n) => {
+      if (s.length >= n) return s;
+      const left = Math.floor((n - s.length) / 2);
+      return ' '.repeat(left) + s;
+    };
+
+    function setScreen(text, placeholder = 'Type your response here...', disabled = false) {
+      termOutput.textContent = text;
+      termOutput.scrollTop = 0;
+      termInput.placeholder = placeholder;
+      termInput.disabled = disabled;
+      termInput.value = '';
+      if (!disabled) termInput.focus();
+    }
+
+    function buildCatalogText() {
+      const lines = [
+        '='.repeat(WIDTH),
+        center('H.A.S.E. IT ALL', WIDTH),
+        center('Electronics & Robotics Hardware Shop', WIDTH),
+        '='.repeat(WIDTH),
+        center('Check out our products!', WIDTH),
+        '-'.repeat(WIDTH),
+      ];
+      Object.keys(CATALOG).sort().forEach((code) => {
+        const item = CATALOG[code];
+        const price = `PHP ${item.price.toFixed(2)}`;
+        lines.push(`${padR(code, 6)} ${padR(item.name, 26)} ${padL(price, 12)}`);
+      });
+      lines.push('-'.repeat(WIDTH));
+      lines.push('');
+      lines.push('Enter product code:');
+      return lines.join('\n');
+    }
+
+    function calculateTotals() {
+      const subtotal = Object.values(cart).reduce((acc, i) => acc + i.item_total, 0);
+      const vat = subtotal * VAT_RATE;
+      const grand_total = subtotal + vat;
+      return { subtotal, vat, grand_total };
+    }
+
+    function buildCartText(totals) {
+      const lines = [
+        '='.repeat(WIDTH),
+        center('SHOPPING CART', WIDTH),
+        '='.repeat(WIDTH),
+        `${padR('PRODUCT', 23)}${padL('QTY', 3)} ${padL('PRICE', 8)} ${padL('TOTAL', 10)}`,
+        '-'.repeat(WIDTH),
+      ];
+      Object.values(cart).forEach((item) => {
+        lines.push(
+          `${padR(item.name, 23)}${padL(String(item.quantity), 3)} ${padL(item.unit_price.toFixed(2), 8)} ${padL(item.item_total.toFixed(2), 10)}`
+        );
+      });
+      lines.push('-'.repeat(WIDTH));
+      lines.push(`${padR('Subtotal:', 28)}${padL('PHP', 4)} ${padL(totals.subtotal.toFixed(2), 12)}`);
+      lines.push(`${padR('VAT (12%):', 28)}${padL('PHP', 4)} ${padL(totals.vat.toFixed(2), 12)}`);
+      lines.push(`${padR('Total:', 28)}${padL('PHP', 4)} ${padL(totals.grand_total.toFixed(2), 12)}`);
+      lines.push('');
+      lines.push('Enter payment: PHP ');
+      return lines.join('\n');
+    }
+
+    function buildReceiptText(totals, payment, change) {
+      const lines = [
+        '='.repeat(WIDTH),
+        center('H.A.S.E. IT ALL', WIDTH),
+        center('OFFICIAL RECEIPT', WIDTH),
+        '='.repeat(WIDTH),
+      ];
+      Object.values(cart).forEach((item) => {
+        lines.push(
+          `${padR(item.name, 22)}${padL(String(item.quantity), 3)} x ${padL(item.unit_price.toFixed(2), 7)}${padL(item.item_total.toFixed(2), 10)}`
+        );
+      });
+      lines.push('-'.repeat(WIDTH));
+      lines.push(`${padR('Subtotal:', 28)}${padL('PHP', 4)} ${padL(totals.subtotal.toFixed(2), 12)}`);
+      lines.push(`${padR('VAT (12%):', 28)}${padL('PHP', 4)} ${padL(totals.vat.toFixed(2), 12)}`);
+      lines.push(`${padR('Total:', 28)}${padL('PHP', 4)} ${padL(totals.grand_total.toFixed(2), 12)}`);
+      lines.push(`${padR('Cash:', 28)}${padL('PHP', 4)} ${padL(payment.toFixed(2), 12)}`);
+      lines.push(`${padR('Change:', 28)}${padL('PHP', 4)} ${padL(change.toFixed(2), 12)}`);
+      lines.push('='.repeat(WIDTH));
+      lines.push(center('THANK YOU FOR SHOPPING!', WIDTH));
+      lines.push('='.repeat(WIDTH));
+
+      if (selectionHistory.length > 0) {
+        lines.push('');
+        lines.push('Selection Log:');
+        selectionHistory.forEach((entry, idx) => {
+          lines.push(`${idx + 1}. ${entry}`);
+        });
+      }
+      return lines.join('\n');
+    }
+
+    function restartTerminal() {
+      step = 0;
+      cart = {};
+      selectionHistory = [];
+      selectedCode = null;
+      cachedTotals = null;
+      setScreen(
+        'Would you like to shop at H.A.S.E. IT All?\nEnter YES or NO:',
+        'Type YES or NO'
+      );
+    }
+
+    termForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = termInput.value.trim();
+
+      // Step 0: YES / NO
+      if (step === 0) {
+        const decision = raw.toUpperCase();
+        if (decision === 'NO') {
+          step = 99;
+          setScreen(
+            'Visit H.A.S.E. IT All again soon!\n\n(Click Restart to run again.)',
+            'Session ended',
+            true
+          );
+          return;
+        }
+        if (decision === 'YES') {
+          step = 1;
+          setScreen(buildCatalogText(), 'e.g., ARD01');
+          return;
+        }
+        setScreen(
+          'Please enter YES or NO.\n\nWould you like to shop at H.A.S.E. IT All?\nEnter YES or NO:',
+          'Type YES or NO'
+        );
+        return;
+      }
+
+      // Step 1: Product Code
+      if (step === 1) {
+        const code = raw.toUpperCase();
+        if (CATALOG[code]) {
+          selectedCode = code;
+          const p = CATALOG[code];
+          step = 2;
+          setScreen(
+            `Selected: ${code} — ${p.name}\nUnit Price: PHP ${p.price.toFixed(2)}\n\nEnter quantity:`,
+            'Enter a whole number > 0'
+          );
+          return;
+        }
+        setScreen(
+          `Invalid product code "${raw}". Please try again.\n\n${buildCatalogText()}`,
+          'e.g., ARD01'
+        );
+        return;
+      }
+
+      // Step 2: Quantity
+      if (step === 2) {
+        const qty = Number(raw);
+        if (!Number.isInteger(qty) || qty <= 0) {
+          const p = CATALOG[selectedCode];
+          setScreen(
+            `Please enter a whole number greater than 0.\n\nSelected: ${selectedCode} — ${p.name}\nUnit Price: PHP ${p.price.toFixed(2)}\n\nEnter quantity:`,
+            'Enter a whole number > 0'
+          );
+          return;
+        }
+        const product = CATALOG[selectedCode];
+        if (cart[selectedCode]) {
+          cart[selectedCode].quantity += qty;
+          cart[selectedCode].item_total = cart[selectedCode].quantity * product.price;
+        } else {
+          cart[selectedCode] = {
+            name: product.name,
+            quantity: qty,
+            unit_price: product.price,
+            item_total: product.price * qty,
+          };
+        }
+        selectionHistory.push(`${selectedCode} - ${product.name} (x${qty})`);
+        step = 3;
+        setScreen(
+          `${product.name} x ${qty} added to the cart!\n\n[1] Buy Another Product  [2] Complete Purchase\n\nEnter choice (1 or 2):`,
+          'Enter 1 or 2'
+        );
+        return;
+      }
+
+      // Step 3: Buy Another or Complete Purchase
+      if (step === 3) {
+        if (raw === '1') {
+          step = 1;
+          setScreen(buildCatalogText(), 'e.g., BRD01');
+          return;
+        }
+        if (raw === '2') {
+          cachedTotals = calculateTotals();
+          step = 4;
+          setScreen(buildCartText(cachedTotals), `Min PHP ${cachedTotals.grand_total.toFixed(2)}`);
+          return;
+        }
+        setScreen(
+          'Invalid choice. Please enter 1 or 2.\n\n[1] Buy Another Product  [2] Complete Purchase\n\nEnter choice (1 or 2):',
+          'Enter 1 or 2'
+        );
+        return;
+      }
+
+      // Step 4: Payment
+      if (step === 4) {
+        const payment = parseFloat(raw);
+        if (!Number.isFinite(payment) || payment <= 0) {
+          setScreen(
+            `Please enter a valid positive amount.\n\n${buildCartText(cachedTotals)}`,
+            `Min PHP ${cachedTotals.grand_total.toFixed(2)}`
+          );
+          return;
+        }
+        if (payment < cachedTotals.grand_total) {
+          const balance = cachedTotals.grand_total - payment;
+          setScreen(
+            `Insufficient payment. Remaining balance: PHP ${balance.toFixed(2)}.\n\n${buildCartText(cachedTotals)}`,
+            `Min PHP ${cachedTotals.grand_total.toFixed(2)}`
+          );
+          return;
+        }
+        const change = payment - cachedTotals.grand_total;
+        step = 5;
+        setScreen(
+          buildReceiptText(cachedTotals, payment, change),
+          'Session complete — click Restart',
+          true
+        );
+      }
+    });
+
+    termRestartBtn.addEventListener('click', restartTerminal);
+
+    // Initialize terminal on page load
+    window.addEventListener('load', restartTerminal);
+  </script>
+</body>
+</html>
